@@ -1,0 +1,566 @@
+{
+  "engine": "chromium",
+  "browser": "141.0.7390.37",
+  "createdAt": "2026-12-26T10:14:53.892Z",
+  "sourceCommit": "af0cd25e0275014606a6f782ceb2142d31909f75",
+  "selection": {
+    "suite": "resize",
+    "caseFilter": [
+      "storm-1024x650"
+    ],
+    "skipSession": true
+  },
+  "method": {
+    "boot": "Actual WebGL in the selected browser, before controlled clock installation",
+    "inputClock": "Playwright controlled clock after actual engine boot; pause at installation time + 1000ms while still Ready, then Start/runFor; no player/state writes",
+    "multiPointer": "Native Chromium CDP touch events with trusted event traces",
+    "character": "Generated three-vertex GLB, not private V4.1",
+    "observer": "Read-only module-scoped snapshot appended only to local HTTP responses",
+    "physicalDevice": "NOT EXECUTED",
+    "nativeWebKitMultiTouch": "NOT EXECUTED"
+  },
+  "sources": {
+    "review/v29-rc8/controls-ipad-rc3.css": "5c079a5c26b03290d3403a7d4c81b78fb074ce303fed75b779bf1702bb0a9bb2",
+    "review/v29-rc8/goals-rc8.css": "0ea99d3ef265eccc90fd6427cb79cf68937d9eea3bcfc0a78446f73f0d2933cf",
+    "review/v29-rc8/guide-rc8.css": "ef93d1342bcdf7e3acde1344d63b4eb347ca0bc22b0f9c329a2464c764c7b157",
+    "review/v29-rc8/guide.js": "05a2469b64d702e885da8738f7a423049ce8c2c1b7e8532800bf550c542b65f4",
+    "review/v29-rc8/index.html": "09d7623ac33bdb885c7ad970098002db7edd59f28221bbe3cc95527b700191cf",
+    "review/v29-rc8/lava-rc8.js": "fd4c5675a9079a8b5fb3b672b44d0c8998b4df67715ae5eadffdab2107e97b86",
+    "review/v29-rc8/lava-v29-candidate.html": "a6b7ffe1170479a5defafe8f42547daba9b8c0f78215435ec8dad4dc45f01f0d",
+    "review/v29-rc8/local-model.js": "22f176b03437338f20a238a933e529ab4b2c7117912b7b602090cbc28b628eea",
+    "review/v29-rc8/overlay-controls-rc8.css": "7cb6387c94445abc1c308b84c9f7d2e6fbfb3d68503629250bbcdb7000ef32dc",
+    "review/v29-rc8/progress.js": "9c0af21452b47f5f18d91d38ce9b6f5f47aebbd62db7d860e67f2bf4c8fd4272",
+    "review/v29-rc8/result-flow-rc4.css": "fae21e4b9ecd75a3c861c739208ccb97c6d6d89ee2e4697722b09275f1ac9039",
+    "review/v29-rc8/session-overlay-rc8.css": "f7cbee41b5d8fa589efdc4c78d8c2e1e825eae6a3f7f2f5744aa5886d4304fcc",
+    "review/v29-rc8/session.css": "aa618cc8d9e2ef2972d1200d20586eea8d919e75cc607e073d77736d69b9ba93",
+    "review/v29-rc8/session.js": "5437f10c55832d0e92247ea4c4dfdc974a71df134a3001bd22e8eece8145c556",
+    "review/v29-rc8/storm-rc8.js": "385c847c5444c514767f5325abc5d6102e9cd5e311f7e76a5b0d0971c4e62e9d",
+    "review/v29-rc8/storm-v29-candidate.html": "11bb69ba29a82b5e98a564516be3054cb3971e314655c18cd34289ad70aa2980",
+    "review/v29-rc8/touch-stick.js": "5d80826f9659e7a8013d95d3d9487fde21bfcd65bca9d188116b8acf463c3f7e"
+  },
+  "cases": [
+    {
+      "name": "storm-1024x650",
+      "kind": "targeted-resize",
+      "status": "PASS",
+      "checks": [
+        "Actual engine/canvas boot",
+        "Canvas and iframe fill viewport; CSS-visible controls receive hits inside canvas; no overlap or horizontal scroll",
+        "Delivered native viewport resize while holding control clears input and keeps visible controls"
+      ],
+      "method": "Native Chromium CDP touch events with trusted event traces",
+      "boot": {
+        "running": false,
+        "won": false,
+        "hasStarted": false,
+        "runTime": 0,
+        "simTime": 0,
+        "vy": 0,
+        "onGround": true,
+        "dashReadyAt": 0,
+        "dashUntil": 0,
+        "score": 0,
+        "lives": 3,
+        "keys": [],
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 3
+        },
+        "guideEnabled": false,
+        "attemptAssisted": false,
+        "model": null,
+        "canvas": {
+          "width": 1024,
+          "height": 650
+        },
+        "frame": 4
+      },
+      "layout": {
+        "viewport": {
+          "w": 1024,
+          "h": 650
+        },
+        "frame": {
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 650
+        },
+        "canvas": {
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 650
+        },
+        "rects": {
+          "touchStick": {
+            "x": 28,
+            "y": 418,
+            "w": 200,
+            "h": 200,
+            "display": "block",
+            "visibility": "visible",
+            "opacity": 1,
+            "pointerEvents": "auto",
+            "childHit": true,
+            "parentHit": true
+          },
+          "jump": {
+            "x": 868,
+            "y": 490,
+            "w": 128,
+            "h": 128,
+            "display": "flex",
+            "visibility": "visible",
+            "opacity": 1,
+            "pointerEvents": "auto",
+            "childHit": true,
+            "parentHit": true
+          },
+          "dash": {
+            "x": 880,
+            "y": 415,
+            "w": 104,
+            "h": 52,
+            "display": "inline-block",
+            "visibility": "visible",
+            "opacity": 1,
+            "pointerEvents": "auto",
+            "childHit": true,
+            "parentHit": true
+          },
+          "pause": {
+            "x": 12,
+            "y": 10,
+            "w": 85.140625,
+            "h": 44,
+            "display": "block",
+            "visibility": "visible",
+            "opacity": 1,
+            "pointerEvents": "auto",
+            "childHit": true,
+            "parentHit": true
+          },
+          "hud": {
+            "x": 14,
+            "y": 98,
+            "w": 375.125,
+            "h": 33.5,
+            "display": "block",
+            "visibility": "visible",
+            "opacity": 1,
+            "pointerEvents": "none",
+            "childHit": false,
+            "parentHit": true
+          },
+          "levelTag": {
+            "x": 14,
+            "y": 65,
+            "w": 204.546875,
+            "h": 27,
+            "display": "block",
+            "visibility": "visible",
+            "opacity": 1,
+            "pointerEvents": "none",
+            "childHit": false,
+            "parentHit": true
+          }
+        },
+        "bodyScroll": {
+          "x": 0,
+          "y": 0
+        },
+        "scrollWidth": 1024,
+        "innerWidth": 1024
+      },
+      "resize": {
+        "target": {
+          "width": 650,
+          "height": 1024
+        },
+        "before": {
+          "state": {
+            "running": true,
+            "won": false,
+            "hasStarted": true,
+            "runTime": 0.016666666666666666,
+            "simTime": 0.016666666666666666,
+            "vy": 0,
+            "onGround": true,
+            "dashReadyAt": 0,
+            "dashUntil": 0,
+            "score": 0,
+            "lives": 3,
+            "keys": [
+              "forward"
+            ],
+            "position": {
+              "x": 0,
+              "y": 0,
+              "z": 3
+            },
+            "guideEnabled": false,
+            "attemptAssisted": false,
+            "model": null,
+            "canvas": {
+              "width": 1024,
+              "height": 650
+            },
+            "frame": 6
+          },
+          "width": 1024,
+          "height": 650,
+          "eventIndex": 0
+        },
+        "immediateAfter100ms": {
+          "state": {
+            "running": true,
+            "won": false,
+            "hasStarted": true,
+            "runTime": 0.11666666666666665,
+            "simTime": 0.11666666666666665,
+            "vy": 0,
+            "onGround": true,
+            "dashReadyAt": 0,
+            "dashUntil": 0,
+            "score": 0,
+            "lives": 3,
+            "keys": [],
+            "position": {
+              "x": 0,
+              "y": 0,
+              "z": 2.458333333333333
+            },
+            "guideEnabled": false,
+            "attemptAssisted": false,
+            "model": null,
+            "canvas": {
+              "width": 650,
+              "height": 1024
+            },
+            "frame": 14
+          },
+          "width": 650,
+          "height": 1024,
+          "events": [
+            {
+              "width": 650,
+              "height": 1024,
+              "trusted": true,
+              "at": 1104
+            }
+          ]
+        },
+        "waitObservations": [
+          {
+            "elapsedMs": 1,
+            "state": {
+              "running": true,
+              "won": false,
+              "hasStarted": true,
+              "runTime": 0.11666666666666665,
+              "simTime": 0.11666666666666665,
+              "vy": 0,
+              "onGround": true,
+              "dashReadyAt": 0,
+              "dashUntil": 0,
+              "score": 0,
+              "lives": 3,
+              "keys": [],
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 2.458333333333333
+              },
+              "guideEnabled": false,
+              "attemptAssisted": false,
+              "model": null,
+              "canvas": {
+                "width": 650,
+                "height": 1024
+              },
+              "frame": 14
+            },
+            "width": 650,
+            "height": 1024,
+            "events": [
+              {
+                "width": 650,
+                "height": 1024,
+                "trusted": true,
+                "at": 1104
+              }
+            ]
+          }
+        ],
+        "delivered": {
+          "event": {
+            "width": 650,
+            "height": 1024,
+            "trusted": true,
+            "at": 1104
+          },
+          "observation": {
+            "state": {
+              "running": true,
+              "won": false,
+              "hasStarted": true,
+              "runTime": 0.11666666666666665,
+              "simTime": 0.11666666666666665,
+              "vy": 0,
+              "onGround": true,
+              "dashReadyAt": 0,
+              "dashUntil": 0,
+              "score": 0,
+              "lives": 3,
+              "keys": [],
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 2.458333333333333
+              },
+              "guideEnabled": false,
+              "attemptAssisted": false,
+              "model": null,
+              "canvas": {
+                "width": 650,
+                "height": 1024
+              },
+              "frame": 14
+            },
+            "width": 650,
+            "height": 1024,
+            "events": [
+              {
+                "width": 650,
+                "height": 1024,
+                "trusted": true,
+                "at": 1104
+              }
+            ]
+          }
+        }
+      },
+      "rotatedLayout": {
+        "viewport": {
+          "w": 650,
+          "h": 1024
+        },
+        "frame": {
+          "x": 0,
+          "y": 0,
+          "w": 650,
+          "h": 1024
+        },
+        "canvas": {
+          "x": 0,
+          "y": 0,
+          "w": 650,
+          "h": 1024
+        },
+        "rects": {
+          "touchStick": {
+            "x": 20,
+            "y": 846,
+            "w": 152,
+            "h": 152,
+            "display": "block",
+            "visibility": "visible",
+            "opacity": 1,
+            "pointerEvents": "auto",
+            "childHit": true,
+            "parentHit": true
+          },
+          "jump": {
+            "x": 534,
+            "y": 902,
+            "w": 96,
+            "h": 96,
+            "display": "flex",
+            "visibility": "visible",
+            "opacity": 1,
+            "pointerEvents": "auto",
+            "childHit": true,
+            "parentHit": true
+          },
+          "dash": {
+            "x": 537,
+            "y": 831,
+            "w": 90,
+            "h": 48,
+            "display": "inline-block",
+            "visibility": "visible",
+            "opacity": 1,
+            "pointerEvents": "auto",
+            "childHit": true,
+            "parentHit": true
+          },
+          "pause": {
+            "x": 12,
+            "y": 10,
+            "w": 85.140625,
+            "h": 44,
+            "display": "block",
+            "visibility": "visible",
+            "opacity": 1,
+            "pointerEvents": "auto",
+            "childHit": true,
+            "parentHit": true
+          },
+          "hud": {
+            "x": 14,
+            "y": 98,
+            "w": 324.3125,
+            "h": 30.5,
+            "display": "block",
+            "visibility": "visible",
+            "opacity": 1,
+            "pointerEvents": "none",
+            "childHit": false,
+            "parentHit": true
+          },
+          "levelTag": {
+            "x": 14,
+            "y": 65,
+            "w": 189.421875,
+            "h": 25,
+            "display": "block",
+            "visibility": "visible",
+            "opacity": 1,
+            "pointerEvents": "none",
+            "childHit": false,
+            "parentHit": true
+          }
+        },
+        "bodyScroll": {
+          "x": 0,
+          "y": 0
+        },
+        "scrollWidth": 650,
+        "innerWidth": 650
+      },
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "startRun",
+          "id": 3,
+          "primary": true,
+          "trusted": true,
+          "pointerType": "touch",
+          "x": 512,
+          "y": 624.015625
+        },
+        {
+          "type": "gotpointercapture",
+          "target": "startRun",
+          "id": 3,
+          "primary": true,
+          "trusted": true,
+          "pointerType": "touch",
+          "x": 512,
+          "y": 624.015625
+        },
+        {
+          "type": "pointerup",
+          "target": "startRun",
+          "id": 3,
+          "primary": true,
+          "trusted": true,
+          "pointerType": "touch",
+          "x": 512,
+          "y": 624.015625
+        },
+        {
+          "type": "lostpointercapture",
+          "target": "startRun",
+          "id": 3,
+          "primary": true,
+          "trusted": true,
+          "pointerType": "touch",
+          "x": 512,
+          "y": 624.015625
+        },
+        {
+          "type": "pointerdown",
+          "target": "touchStick",
+          "id": 4,
+          "primary": true,
+          "trusted": true,
+          "pointerType": "touch",
+          "x": 128,
+          "y": 518
+        },
+        {
+          "type": "gotpointercapture",
+          "target": "touchStick",
+          "id": 4,
+          "primary": true,
+          "trusted": true,
+          "pointerType": "touch",
+          "x": 128,
+          "y": 458
+        },
+        {
+          "type": "lostpointercapture",
+          "target": "touchStick",
+          "id": 4,
+          "primary": true,
+          "trusted": true,
+          "pointerType": "touch",
+          "x": 128,
+          "y": 458
+        },
+        {
+          "type": "pointerup",
+          "target": "game",
+          "id": 4,
+          "primary": true,
+          "trusted": true,
+          "pointerType": "touch",
+          "x": 128,
+          "y": 458
+        }
+      ],
+      "final": {
+        "running": true,
+        "won": false,
+        "hasStarted": true,
+        "runTime": 0.21666666666666665,
+        "simTime": 0.21666666666666665,
+        "vy": 0,
+        "onGround": true,
+        "dashReadyAt": 0,
+        "dashUntil": 0,
+        "score": 0,
+        "lives": 3,
+        "keys": [],
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 2.458333333333333
+        },
+        "guideEnabled": false,
+        "attemptAssisted": false,
+        "model": null,
+        "canvas": {
+          "width": 1024,
+          "height": 650
+        },
+        "frame": 23
+      },
+      "pageErrors": [],
+      "failedRequests": []
+    }
+  ],
+  "notExecuted": [
+    "Physical iPad/iPhone Safari and hardware comfort/performance",
+    "Original private V4.1 appearance/performance",
+    "Child enjoyment and long sessions"
+  ],
+  "sourcesUnchanged": true,
+  "summary": {
+    "passed": 1,
+    "failed": 0
+  }
+}
