@@ -27,14 +27,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 0
       - name: Verify all preserved source files
         run: |
           python3 - <<'PY'
           import subprocess, hashlib
           from pathlib import Path
           baseline='8000be541227e1c0d568526588ef1d14ed774cff'
-          lines=subprocess.check_output(['git','ls-tree','-r',baseline],text=True).splitlines()
+          lines=subprocess.check_output(['git','-c','safe.directory='+str(Path.cwd()),'ls-tree','-r',baseline],text=True).splitlines()
           verified=0
           for line in lines:
               meta,name=line.split('\t',1)
