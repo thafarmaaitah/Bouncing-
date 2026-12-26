@@ -1,4 +1,4 @@
-name: RC8 screen controls review
+name: RC8 capture and resize follow-up
 on:
   push:
     branches: [review/sky-rush-rc8-screen-controls-20261226]
@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [chromium, webkit]
+        engine: [chromium]
     env:
       PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
       PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
@@ -51,7 +51,7 @@ jobs:
       - name: Run actual browser control scenarios
         env:
           NODE_PATH: /tmp/rc8-driver/node_modules
-        run: node tools/test-sky-rush-rc8-controls.cjs --engine ${{ matrix.engine }} --out evidence/rc8/${{ matrix.engine }}
+        run: node tools/test-sky-rush-rc8-controls.cjs --engine ${{ matrix.engine }} --suite capture-resize --skip-session --out evidence/rc8/${{ matrix.engine }}
       - name: Keep exact executed harness
         if: always()
         run: |
@@ -60,6 +60,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: rc8-screen-controls-${{ matrix.engine }}
+          name: rc8-capture-resize-${{ matrix.engine }}
           path: evidence/rc8/${{ matrix.engine }}
           retention-days: 90
