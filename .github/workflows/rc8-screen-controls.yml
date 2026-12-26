@@ -1,0 +1,65 @@
+name: RC8 screen controls review
+on:
+  push:
+    branches: [review/sky-rush-rc8-screen-controls-20261226]
+    paths:
+      - 'review/v29-rc8/**'
+      - 'tools/test-sky-rush-rc8-controls.cjs'
+      - '.github/workflows/rc8-screen-controls.yml'
+permissions:
+  contents: read
+jobs:
+  controls:
+    name: ${{ matrix.engine }} controls
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      RC8_SOURCE_COMMIT: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify all preserved source files
+        run: |
+          python3 - <<'PY'
+          import subprocess, hashlib
+          from pathlib import Path
+          baseline='8000be541227e1c0d568526588ef1d14ed774cff'
+          lines=subprocess.check_output(['git','ls-tree','-r',baseline],text=True).splitlines()
+          verified=0
+          for line in lines:
+              meta,name=line.split('\t',1)
+              mode,kind,sha=meta.split()
+              if kind!='blob': continue
+              data=Path(name).read_bytes()
+              actual=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+              assert actual==sha, name+' changed'
+              verified+=1
+          print('Preserved baseline files:',verified)
+          PY
+      - name: Install matching test driver
+        run: npm install --prefix /tmp/rc8-driver --no-audit --no-fund --ignore-scripts playwright@1.56.1
+      - name: Run actual browser control scenarios
+        env:
+          NODE_PATH: /tmp/rc8-driver/node_modules
+        run: node tools/test-sky-rush-rc8-controls.cjs --engine ${{ matrix.engine }} --out evidence/rc8/${{ matrix.engine }}
+      - name: Keep exact executed harness
+        if: always()
+        run: |
+          mkdir -p evidence/rc8/${{ matrix.engine }}
+          cp tools/test-sky-rush-rc8-controls.cjs evidence/rc8/${{ matrix.engine }}/executed-harness.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rc8-screen-controls-${{ matrix.engine }}
+          path: evidence/rc8/${{ matrix.engine }}
+          retention-days: 90
