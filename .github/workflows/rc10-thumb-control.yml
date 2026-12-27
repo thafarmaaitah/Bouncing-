@@ -1,0 +1,70 @@
+name: RC10 continuous thumb regression
+on:
+  push:
+    branches: [review/sky-rush-rc10-thumb-control-20261227]
+    paths:
+      - 'review/v29-rc10/**'
+      - 'tools/test-sky-rush-rc10-glide.cjs'
+      - '.github/workflows/rc10-thumb-control.yml'
+permissions:
+  contents: read
+jobs:
+  controls:
+    name: ${{ matrix.engine }} continuous thumb
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      RC10_SOURCE_COMMIT: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify preserved versions and complete stage modules
+        run: |
+          python3 - <<'PYCODE'
+          import subprocess, hashlib
+          from pathlib import Path
+          baseline='f5e01762bb786e3ff21db856767a6756249bdfaa'
+          lines=subprocess.check_output(['git','-c','safe.directory='+str(Path.cwd()),'ls-tree','-r',baseline],text=True).splitlines()
+          preserved=0
+          for line in lines:
+              meta,name=line.split('\t',1)
+              mode,kind,sha=meta.split()
+              if kind!='blob': continue
+              data=Path(name).read_bytes()
+              actual=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+              assert actual==sha, name+' changed'
+              preserved+=1
+          print('Preserved prior files:',preserved)
+          for stage in ['lava','storm']:
+              old=Path(f'review/v29-rc9/{stage}-rc9.js').read_text()
+              new=Path(f'review/v29-rc10/{stage}-rc10.js').read_text()
+              assert old.replace('RC9','RC10').replace('rc9','rc10')==new, stage+' module changed beyond version identity'
+              print(stage+': full game module preserved after version labels')
+          PYCODE
+      - name: Install matching driver
+        run: npm install --prefix /tmp/rc10-driver --no-audit --no-fund --ignore-scripts playwright@1.56.1
+      - name: Exercise continuous thumb movement and action fingers
+        env:
+          NODE_PATH: /tmp/rc10-driver/node_modules
+        run: node tools/test-sky-rush-rc10-glide.cjs --engine ${{ matrix.engine }} --versions rc9,rc10 --viewports phone,tablet --stages lava,storm --out evidence/rc10/${{ matrix.engine }}
+      - name: Keep executed harness
+        if: always()
+        run: |
+          mkdir -p evidence/rc10/${{ matrix.engine }}
+          cp tools/test-sky-rush-rc10-glide.cjs evidence/rc10/${{ matrix.engine }}/executed-harness.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rc10-thumb-${{ matrix.engine }}
+          path: evidence/rc10/${{ matrix.engine }}
+          retention-days: 90
