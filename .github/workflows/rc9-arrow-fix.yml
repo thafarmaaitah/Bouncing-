@@ -1,0 +1,73 @@
+name: RC9 arrow control regression
+on:
+  push:
+    branches: [review/sky-rush-rc9-arrow-fix-20261227]
+    paths:
+      - 'review/v29-rc9/**'
+      - 'tools/test-sky-rush-rc9-arrows.cjs'
+      - '.github/workflows/rc9-arrow-fix.yml'
+permissions:
+  contents: read
+jobs:
+  arrows:
+    name: ${{ matrix.engine }} arrow controls
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      RC9_SOURCE_COMMIT: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify preserved releases and exact character and physics blocks
+        run: |
+          python3 - <<'PYCODE'
+          import subprocess, hashlib
+          from pathlib import Path
+          baseline='a068bf8515ce1c6db9788ded5423acae69fea217'
+          lines=subprocess.check_output(['git','-c','safe.directory='+str(Path.cwd()),'ls-tree','-r',baseline],text=True).splitlines()
+          verified=0
+          for line in lines:
+              meta,name=line.split('\t',1)
+              mode,kind,sha=meta.split()
+              if kind!='blob': continue
+              data=Path(name).read_bytes()
+              actual=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+              assert actual==sha, name+' changed'
+              verified+=1
+          print('Preserved baseline files:',verified)
+          for stage in ['lava','storm']:
+              a=Path(f'review/v29-rc8/{stage}-rc8.js').read_text()
+              b=Path(f'review/v29-rc9/{stage}-rc9.js').read_text()
+              for start,finish in [('async function loadApprovedFile','document.getElementById(\'approvedFile\')'),('function updateSimulation','camera.position.set(0,5.3,12);camera.lookAt(0,1,-1);function resize()')]:
+                  old=a[a.index(start):a.index(finish,a.index(start))]
+                  new=b[b.index(start):b.index(finish,b.index(start))]
+                  assert old.replace('RC8','RC9').replace('rc8','rc9')==new, stage+' block changed: '+start
+              print(stage+': character loader and simulation body preserved')
+          PYCODE
+      - name: Install matching browser driver
+        run: npm install --prefix /tmp/rc9-driver --no-audit --no-fund --ignore-scripts playwright@1.56.1
+      - name: Compare RC8 and RC9 arrow behavior in the game
+        env:
+          NODE_PATH: /tmp/rc9-driver/node_modules
+        run: node tools/test-sky-rush-rc9-arrows.cjs --engine ${{ matrix.engine }} --versions rc8,rc9 --viewports phone,tablet --stages lava,storm --out evidence/rc9/${{ matrix.engine }}
+      - name: Keep exact executed harness
+        if: always()
+        run: |
+          mkdir -p evidence/rc9/${{ matrix.engine }}
+          cp tools/test-sky-rush-rc9-arrows.cjs evidence/rc9/${{ matrix.engine }}/executed-harness.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rc9-arrow-controls-${{ matrix.engine }}
+          path: evidence/rc9/${{ matrix.engine }}
+          retention-days: 90
