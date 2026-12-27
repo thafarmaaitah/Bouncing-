@@ -19,6 +19,17 @@ const outIndex = process.argv.indexOf('--out');
 const out = path.resolve(outIndex < 0 ? path.join(root, 'rc9-public-output') : process.argv[outIndex + 1]);
 const base = 'https://thafarmaaitah.github.io/Bouncing-/';
 const publicURL = new URL('review/v29-rc9/index.html', base).href;
+const readOption = name => { const index = process.argv.indexOf(name); return index < 0 ? null : process.argv[index + 1]; };
+const selectedCase = readOption('--case');
+const repeat = Number(readOption('--repeat') || '1');
+assert(Number.isInteger(repeat) && repeat >= 1 && repeat <= 5, '--repeat must be an integer from 1 to 5');
+const availableCases = ['lava', 'storm'].flatMap(stage =>
+  [{ width: 390, height: 844 }, { width: 1024, height: 650 }].map(viewport =>
+    ({ stage, viewport, name: stage + '-' + viewport.width + 'x' + viewport.height })));
+const selectedCases = availableCases.filter(item => !selectedCase || item.name === selectedCase);
+assert(selectedCases.length, 'Unknown --case: ' + selectedCase);
+const requestedSessions = selectedCases.length * repeat;
+
 const sha256 = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 let checkoutCommit = null;
 try { checkoutCommit = execFileSync('git', ['-c', 'safe.directory=' + root, 'rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(); } catch {}
@@ -48,6 +59,7 @@ const results = {
     timing: 'Normal real wall time; no Playwright clock control',
     model: 'Existing course marker; no original or synthetic GLB selected'
   },
+  selection: { case: selectedCase, repeat, requestedSessions, freshBrowserForEachRepeat: repeat > 1 },
   fileChecks: [], sessions: [],
   notExecuted: [
     'Native held or simultaneous multi-contact WebKit touch input and pointer capture (standard driver exposes taps only)',
@@ -101,6 +113,42 @@ async function readTimer(frame) {
 }
 async function waitTimerAdvance(frame, previous) {
   await frame.waitForFunction(value => Number.parseFloat(document.getElementById('timer').textContent) > value, previous, { timeout: 5000 });
+}
+async function startupDOMSnapshot(frame) {
+  return frame.evaluate(() => {
+    const get = id => document.getElementById(id);
+    const canvas = document.querySelector('#game canvas');
+    const rect = canvas?.getBoundingClientRect();
+    return {
+      wallTime: new Date().toISOString(), performanceNow: performance.now(),
+      timerText: get('timer')?.textContent, timer: Number.parseFloat(get('timer')?.textContent || 'NaN'),
+      readyHidden: get('readyOverlay')?.hidden,
+      startText: get('startRun')?.textContent, startDisabled: get('startRun')?.disabled,
+      pauseDisabled: get('pause')?.disabled,
+      message: get('message')?.textContent, status: get('status')?.textContent,
+      visibilityState: document.visibilityState, hidden: document.hidden, hasFocus: document.hasFocus(),
+      activeElement: document.activeElement ? { tag: document.activeElement.tagName, id: document.activeElement.id } : null,
+      viewport: { width: innerWidth, height: innerHeight, devicePixelRatio },
+      canvas: canvas ? { pixelWidth: canvas.width, pixelHeight: canvas.height,
+        x: rect.x, y: rect.y, width: rect.width, height: rect.height } : null
+    };
+  });
+}
+async function recordStartup(row, frame, phase) {
+  const snapshot = await startupDOMSnapshot(frame);
+  row.startupTimeline.push({ phase, ...snapshot });
+  return snapshot;
+}
+async function waitFirstTimerAdvance(frame, previous, row) {
+  const started = Date.now();
+  let sequence = 0;
+  while (Date.now() - started < 5000) {
+    const state = await recordStartup(row, frame, 'await-first-timer-' + sequence++);
+    if (state.timer > previous) return;
+    await delay(100);
+  }
+  await recordStartup(row, frame, 'first-timer-timeout');
+  throw new Error('Displayed timer did not advance above ' + previous + ' within 5000ms after Start; see startupTimeline');
 }
 async function waitPaused(frame) {
   await frame.waitForFunction(() => !document.getElementById('readyOverlay').hidden && document.getElementById('pause').disabled, null, { timeout: 5000 });
@@ -176,9 +224,10 @@ function assertLayout(state) {
   assert(state.scrollWidth <= state.childWidth + 1, 'no horizontal overflow');
 }
 
-async function session(browser, stage, viewport) {
-  const name = stage + '-' + viewport.width + 'x' + viewport.height;
-  const row = { name, stage, viewport, url: publicURL, status: 'RUNNING', checks: [] };
+async function session(browser, stage, viewport, iteration) {
+  const caseName = stage + '-' + viewport.width + 'x' + viewport.height;
+  const name = caseName + (repeat > 1 ? '-repeat-' + iteration : '');
+  const row = { name, caseName, iteration, stage, viewport, url: publicURL, status: 'RUNNING', checks: [], startupTimeline: [] };
   results.sessions.push(row);
   let context, page, frame;
   const pageErrors = [], failedRequests = [], requests = [];
@@ -195,9 +244,12 @@ async function session(browser, stage, viewport) {
     frame = await waitForFrame(page, stage);
     await frame.waitForFunction(() => !!document.querySelector('#game canvas') && !document.getElementById('startRun').disabled, null, { timeout: 20000 });
     row.checks.push('Published engine/canvas boot and enabled Start');
+    await recordStartup(row, frame, 'engine-ready-before-start');
     await tapFrame(page, frame, '#startRun');
+    await recordStartup(row, frame, 'after-start-tap');
     await frame.waitForFunction(() => document.getElementById('readyOverlay').hidden && !document.getElementById('pause').disabled, null, { timeout: 5000 });
-    await waitTimerAdvance(frame, 0);
+    await recordStartup(row, frame, 'start-state-observed');
+    await waitFirstTimerAdvance(frame, 0, row);
     row.layout = await layoutSnapshot(page);
     assertLayout(row.layout);
     row.checks.push('Full-viewport canvas; four real direction buttons, centre control, Jump/Dash/Pause are visible, at least 44px and reachable inside canvas');
@@ -268,6 +320,7 @@ async function session(browser, stage, viewport) {
     row.status = 'PASS';
   } catch (error) {
     row.status = 'FAIL'; row.error = error.stack || String(error);
+    if (frame) row.failureDOM = await startupDOMSnapshot(frame).catch(snapshotError => ({ readError: snapshotError.message }));
     if (page) await page.screenshot({ path: path.join(out, name + '-failure.png') }).catch(() => {});
   } finally {
     row.pageErrors = pageErrors; row.failedRequests = failedRequests; row.requests = requests;
@@ -281,11 +334,20 @@ async function session(browser, stage, viewport) {
   let browser;
   try {
     await verifyFiles();
-    browser = await pw.webkit.launch({ headless: true });
-    results.browserVersion = browser.version();
-    for (const stage of ['lava', 'storm']) {
-      for (const viewport of [{ width: 390, height: 844 }, { width: 1024, height: 650 }]) {
-        await session(browser, stage, viewport);
+    if (repeat === 1) {
+      browser = await pw.webkit.launch({ headless: true });
+      results.browserVersion = browser.version();
+    }
+    for (const item of selectedCases) {
+      for (let iteration = 1; iteration <= repeat; iteration++) {
+        if (repeat > 1) {
+          browser = await pw.webkit.launch({ headless: true });
+          results.browserVersion = browser.version();
+        }
+        try { await session(browser, item.stage, item.viewport, iteration); }
+        finally {
+          if (repeat > 1) { await browser.close(); browser = null; }
+        }
       }
     }
   } catch (error) { results.environmentFailure = error.stack || String(error); }
@@ -296,13 +358,13 @@ async function session(browser, stage, viewport) {
       filesFailed: results.fileChecks.filter(item => item.status === 'FAIL').length,
       sessionsPassed: results.sessions.filter(item => item.status === 'PASS').length,
       sessionsFailed: results.sessions.filter(item => item.status === 'FAIL').length,
-      requestedSessions: 4
+      requestedSessions
     };
     save();
     console.log(JSON.stringify({ type: 'public-summary', publicURL, sourceCommit: results.sourceCommit,
       checkoutCommit, browser: results.browserVersion, ...results.summary,
       environmentFailure: results.environmentFailure?.split('\n')[0] }));
-    if (results.environmentFailure || results.summary.filesFailed || results.summary.sessionsFailed || results.summary.sessionsPassed !== 4) process.exitCode = 1;
+    if (results.environmentFailure || results.summary.filesFailed || results.summary.sessionsFailed || results.summary.sessionsPassed !== requestedSessions) process.exitCode = 1;
   }
 })();
 

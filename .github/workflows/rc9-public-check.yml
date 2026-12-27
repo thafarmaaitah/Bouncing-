@@ -1,4 +1,4 @@
-name: RC9 public link verification
+name: RC9 public startup follow-up
 on:
   push:
     branches: [review/sky-rush-rc9-arrow-fix-20261227]
@@ -26,16 +26,16 @@ jobs:
       - name: Check published bytes and uninstrumented WebKit sessions
         env:
           NODE_PATH: /tmp/rc9-driver/node_modules
-        run: node tools/verify-sky-rush-rc9-public.cjs --out evidence/rc9/public-webkit
+        run: node tools/verify-sky-rush-rc9-public.cjs --case lava-390x844 --repeat 3 --out evidence/rc9/public-startup
       - name: Keep executed verifier
         if: always()
         run: |
-          mkdir -p evidence/rc9/public-webkit
-          cp tools/verify-sky-rush-rc9-public.cjs evidence/rc9/public-webkit/executed-public-verifier.cjs
+          mkdir -p evidence/rc9/public-startup
+          cp tools/verify-sky-rush-rc9-public.cjs evidence/rc9/public-startup/executed-public-verifier.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: rc9-public-webkit
-          path: evidence/rc9/public-webkit
+          name: rc9-public-startup
+          path: evidence/rc9/public-startup
           retention-days: 90
 
