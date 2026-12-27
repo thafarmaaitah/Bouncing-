@@ -1,0 +1,41 @@
+name: RC9 public link verification
+on:
+  push:
+    branches: [review/sky-rush-rc9-arrow-fix-20261227]
+    paths:
+      - '.github/workflows/rc9-public-check.yml'
+      - 'tools/verify-sky-rush-rc9-public.cjs'
+permissions:
+  contents: read
+jobs:
+  published:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      RC9_SOURCE_COMMIT: f5e01762bb786e3ff21db856767a6756249bdfaa
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install matching driver
+        run: npm install --prefix /tmp/rc9-driver --no-audit --no-fund --ignore-scripts playwright@1.56.1
+      - name: Check published bytes and uninstrumented WebKit sessions
+        env:
+          NODE_PATH: /tmp/rc9-driver/node_modules
+        run: node tools/verify-sky-rush-rc9-public.cjs --out evidence/rc9/public-webkit
+      - name: Keep executed verifier
+        if: always()
+        run: |
+          mkdir -p evidence/rc9/public-webkit
+          cp tools/verify-sky-rush-rc9-public.cjs evidence/rc9/public-webkit/executed-public-verifier.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rc9-public-webkit
+          path: evidence/rc9/public-webkit
+          retention-days: 90
+
