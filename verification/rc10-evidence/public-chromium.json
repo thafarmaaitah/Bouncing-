@@ -1,0 +1,1377 @@
+{
+  "createdAt": "2026-12-27T09:16:29.746Z",
+  "publicURL": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/index.html",
+  "engine": "chromium",
+  "browserVersion": "141.0.7390.37",
+  "sourceCommit": "42823c7167a8562ccb4859d41aae716d8c69a40b",
+  "checkoutCommit": "78f7b425d838f9a26070f25823cdc6e4f97a97bb",
+  "method": {
+    "page": "Uninstrumented public HTTPS application; no response changes or test API",
+    "input": "Native Playwright taps and Chromium CDP held touch gestures",
+    "observation": "Read-only DOM geometry, visibility, text, displayed timer, route-progress percentage, current arrow highlights and thumb position",
+    "timing": "Normal real wall time; no Playwright clock control",
+    "model": "Existing course marker; no original or synthetic GLB selected"
+  },
+  "selection": {
+    "case": "lava-390x844,lava-1024x650",
+    "repeat": 1,
+    "requestedSessions": 2,
+    "freshBrowserForEachRepeat": false
+  },
+  "fileChecks": [
+    {
+      "path": "review/v29-rc10/controls-ipad-rc3.css",
+      "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/controls-ipad-rc3.css",
+      "status": "PASS",
+      "expectedBytes": 1080,
+      "expectedSHA256": "5c079a5c26b03290d3403a7d4c81b78fb074ce303fed75b779bf1702bb0a9bb2",
+      "httpStatus": 200,
+      "finalURL": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/controls-ipad-rc3.css",
+      "actualBytes": 1080,
+      "actualSHA256": "5c079a5c26b03290d3403a7d4c81b78fb074ce303fed75b779bf1702bb0a9bb2"
+    },
+    {
+      "path": "review/v29-rc10/goals-rc10.css",
+      "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/goals-rc10.css",
+      "status": "PASS",
+      "expectedBytes": 2120,
+      "expectedSHA256": "7fe950ec32792fcd0f45ddd5598c1c519e651a852556cc7253dc8b24948c60de",
+      "httpStatus": 200,
+      "finalURL": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/goals-rc10.css",
+      "actualBytes": 2120,
+      "actualSHA256": "7fe950ec32792fcd0f45ddd5598c1c519e651a852556cc7253dc8b24948c60de"
+    },
+    {
+      "path": "review/v29-rc10/guide-rc10.css",
+      "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/guide-rc10.css",
+      "status": "PASS",
+      "expectedBytes": 773,
+      "expectedSHA256": "ef93d1342bcdf7e3acde1344d63b4eb347ca0bc22b0f9c329a2464c764c7b157",
+      "httpStatus": 200,
+      "finalURL": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/guide-rc10.css",
+      "actualBytes": 773,
+      "actualSHA256": "ef93d1342bcdf7e3acde1344d63b4eb347ca0bc22b0f9c329a2464c764c7b157"
+    },
+    {
+      "path": "review/v29-rc10/guide.js",
+      "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/guide.js",
+      "status": "PASS",
+      "expectedBytes": 465,
+      "expectedSHA256": "05a2469b64d702e885da8738f7a423049ce8c2c1b7e8532800bf550c542b65f4",
+      "httpStatus": 200,
+      "finalURL": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/guide.js",
+      "actualBytes": 465,
+      "actualSHA256": "05a2469b64d702e885da8738f7a423049ce8c2c1b7e8532800bf550c542b65f4"
+    },
+    {
+      "path": "review/v29-rc10/index.html",
+      "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/index.html",
+      "status": "PASS",
+      "expectedBytes": 4083,
+      "expectedSHA256": "f0c9c5079a70c6e954c7c87c8eaad5d287969acb017f21b4fb030434dd65cc47",
+      "httpStatus": 200,
+      "finalURL": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/index.html",
+      "actualBytes": 4083,
+      "actualSHA256": "f0c9c5079a70c6e954c7c87c8eaad5d287969acb017f21b4fb030434dd65cc47"
+    },
+    {
+      "path": "review/v29-rc10/lava-rc10.js",
+      "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/lava-rc10.js",
+      "status": "PASS",
+      "expectedBytes": 41077,
+      "expectedSHA256": "7babdacee029e44dc06e1278d1c52f676f174d578577a2b8dff3bcdd9d61e102",
+      "httpStatus": 200,
+      "finalURL": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/lava-rc10.js",
+      "actualBytes": 41077,
+      "actualSHA256": "7babdacee029e44dc06e1278d1c52f676f174d578577a2b8dff3bcdd9d61e102"
+    },
+    {
+      "path": "review/v29-rc10/lava-v29-candidate.html",
+      "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/lava-v29-candidate.html",
+      "status": "PASS",
+      "expectedBytes": 10444,
+      "expectedSHA256": "d1c0c8d430df0d6d0f28efe2222b3b14e599cd18cb9556c7d993bcb49f62177c",
+      "httpStatus": 200,
+      "finalURL": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/lava-v29-candidate.html",
+      "actualBytes": 10444,
+      "actualSHA256": "d1c0c8d430df0d6d0f28efe2222b3b14e599cd18cb9556c7d993bcb49f62177c"
+    },
+    {
+      "path": "review/v29-rc10/local-model.js",
+      "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/local-model.js",
+      "status": "PASS",
+      "expectedBytes": 1291,
+      "expectedSHA256": "22f176b03437338f20a238a933e529ab4b2c7117912b7b602090cbc28b628eea",
+      "httpStatus": 200,
+      "finalURL": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/local-model.js",
+      "actualBytes": 1291,
+      "actualSHA256": "22f176b03437338f20a238a933e529ab4b2c7117912b7b602090cbc28b628eea"
+    },
+    {
+      "path": "review/v29-rc10/overlay-controls-rc10.css",
+      "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/overlay-controls-rc10.css",
+      "status": "PASS",
+      "expectedBytes": 9697,
+      "expectedSHA256": "36231cdb5814127e5405454e04372e058c52af03bc66eacc28799193297b1bab",
+      "httpStatus": 200,
+      "finalURL": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/overlay-controls-rc10.css",
+      "actualBytes": 9697,
+      "actualSHA256": "36231cdb5814127e5405454e04372e058c52af03bc66eacc28799193297b1bab"
+    },
+    {
+      "path": "review/v29-rc10/progress.js",
+      "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/progress.js",
+      "status": "PASS",
+      "expectedBytes": 1800,
+      "expectedSHA256": "0de0552b2a71cad963d01f8abf265851ad349489b87e6fdcf406b73d06e30404",
+      "httpStatus": 200,
+      "finalURL": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/progress.js",
+      "actualBytes": 1800,
+      "actualSHA256": "0de0552b2a71cad963d01f8abf265851ad349489b87e6fdcf406b73d06e30404"
+    },
+    {
+      "path": "review/v29-rc10/result-flow-rc4.css",
+      "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/result-flow-rc4.css",
+      "status": "PASS",
+      "expectedBytes": 1986,
+      "expectedSHA256": "fae21e4b9ecd75a3c861c739208ccb97c6d6d89ee2e4697722b09275f1ac9039",
+      "httpStatus": 200,
+      "finalURL": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/result-flow-rc4.css",
+      "actualBytes": 1986,
+      "actualSHA256": "fae21e4b9ecd75a3c861c739208ccb97c6d6d89ee2e4697722b09275f1ac9039"
+    },
+    {
+      "path": "review/v29-rc10/session-overlay-rc10.css",
+      "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/session-overlay-rc10.css",
+      "status": "PASS",
+      "expectedBytes": 1012,
+      "expectedSHA256": "f7cbee41b5d8fa589efdc4c78d8c2e1e825eae6a3f7f2f5744aa5886d4304fcc",
+      "httpStatus": 200,
+      "finalURL": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/session-overlay-rc10.css",
+      "actualBytes": 1012,
+      "actualSHA256": "f7cbee41b5d8fa589efdc4c78d8c2e1e825eae6a3f7f2f5744aa5886d4304fcc"
+    },
+    {
+      "path": "review/v29-rc10/session.css",
+      "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/session.css",
+      "status": "PASS",
+      "expectedBytes": 2426,
+      "expectedSHA256": "aa618cc8d9e2ef2972d1200d20586eea8d919e75cc607e073d77736d69b9ba93",
+      "httpStatus": 200,
+      "finalURL": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/session.css",
+      "actualBytes": 2426,
+      "actualSHA256": "aa618cc8d9e2ef2972d1200d20586eea8d919e75cc607e073d77736d69b9ba93"
+    },
+    {
+      "path": "review/v29-rc10/session.js",
+      "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/session.js",
+      "status": "PASS",
+      "expectedBytes": 5486,
+      "expectedSHA256": "430a4da182f1b72f7721fe452d77ddd6d2b87640ef65d236d69fd4491228da66",
+      "httpStatus": 200,
+      "finalURL": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/session.js",
+      "actualBytes": 5486,
+      "actualSHA256": "430a4da182f1b72f7721fe452d77ddd6d2b87640ef65d236d69fd4491228da66"
+    },
+    {
+      "path": "review/v29-rc10/storm-rc10.js",
+      "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/storm-rc10.js",
+      "status": "PASS",
+      "expectedBytes": 41130,
+      "expectedSHA256": "1fe5e6e10fc6c259a03780973a5ce29160d45f85ab1fdd1814af073a4b3ee92e",
+      "httpStatus": 200,
+      "finalURL": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/storm-rc10.js",
+      "actualBytes": 41130,
+      "actualSHA256": "1fe5e6e10fc6c259a03780973a5ce29160d45f85ab1fdd1814af073a4b3ee92e"
+    },
+    {
+      "path": "review/v29-rc10/storm-v29-candidate.html",
+      "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/storm-v29-candidate.html",
+      "status": "PASS",
+      "expectedBytes": 10466,
+      "expectedSHA256": "90167bdd5441081044b253d46a149ea66cdf67b6d7475b19a38af19d4c112586",
+      "httpStatus": 200,
+      "finalURL": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/storm-v29-candidate.html",
+      "actualBytes": 10466,
+      "actualSHA256": "90167bdd5441081044b253d46a149ea66cdf67b6d7475b19a38af19d4c112586"
+    },
+    {
+      "path": "review/v29-rc10/touch-stick.js",
+      "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/touch-stick.js",
+      "status": "PASS",
+      "expectedBytes": 9521,
+      "expectedSHA256": "c0ec84193817d738ea9bbc2495af11068d77d0689be365cf4e7500080f268ddc",
+      "httpStatus": 200,
+      "finalURL": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/touch-stick.js",
+      "actualBytes": 9521,
+      "actualSHA256": "c0ec84193817d738ea9bbc2495af11068d77d0689be365cf4e7500080f268ddc"
+    },
+    {
+      "path": "assets/sky-rush-boot-v28.js",
+      "url": "https://thafarmaaitah.github.io/Bouncing-/assets/sky-rush-boot-v28.js",
+      "status": "PASS",
+      "expectedBytes": 1643,
+      "expectedSHA256": "5ac3c651e5a8948668e5bd532d5fb009c6ad134c4f41c1e81e1ec1cc35893e0e",
+      "httpStatus": 200,
+      "finalURL": "https://thafarmaaitah.github.io/Bouncing-/assets/sky-rush-boot-v28.js",
+      "actualBytes": 1643,
+      "actualSHA256": "5ac3c651e5a8948668e5bd532d5fb009c6ad134c4f41c1e81e1ec1cc35893e0e"
+    },
+    {
+      "path": "assets/sky-rush-v28.css",
+      "url": "https://thafarmaaitah.github.io/Bouncing-/assets/sky-rush-v28.css",
+      "status": "PASS",
+      "expectedBytes": 7316,
+      "expectedSHA256": "a4ddc75a1d57c858cf34fabd151917a0e4f11e1fd290192c7eab0ac4814a5767",
+      "httpStatus": 200,
+      "finalURL": "https://thafarmaaitah.github.io/Bouncing-/assets/sky-rush-v28.css",
+      "actualBytes": 7316,
+      "actualSHA256": "a4ddc75a1d57c858cf34fabd151917a0e4f11e1fd290192c7eab0ac4814a5767"
+    },
+    {
+      "path": "assets/vendor/three-0.160.1/three.module.min.js",
+      "url": "https://thafarmaaitah.github.io/Bouncing-/assets/vendor/three-0.160.1/three.module.min.js",
+      "status": "PASS",
+      "expectedBytes": 670681,
+      "expectedSHA256": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6",
+      "httpStatus": 200,
+      "finalURL": "https://thafarmaaitah.github.io/Bouncing-/assets/vendor/three-0.160.1/three.module.min.js",
+      "actualBytes": 670681,
+      "actualSHA256": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6"
+    },
+    {
+      "path": "assets/vendor/three-0.160.1/GLTFLoader.js",
+      "url": "https://thafarmaaitah.github.io/Bouncing-/assets/vendor/three-0.160.1/GLTFLoader.js",
+      "status": "PASS",
+      "expectedBytes": 108531,
+      "expectedSHA256": "95704824dd747f9c6c114931414a932575348dd4c496351f7639aa2afe3ec360",
+      "httpStatus": 200,
+      "finalURL": "https://thafarmaaitah.github.io/Bouncing-/assets/vendor/three-0.160.1/GLTFLoader.js",
+      "actualBytes": 108531,
+      "actualSHA256": "95704824dd747f9c6c114931414a932575348dd4c496351f7639aa2afe3ec360"
+    },
+    {
+      "path": "assets/vendor/three-0.160.1/BufferGeometryUtils.js",
+      "url": "https://thafarmaaitah.github.io/Bouncing-/assets/vendor/three-0.160.1/BufferGeometryUtils.js",
+      "status": "PASS",
+      "expectedBytes": 31922,
+      "expectedSHA256": "b724892ed90fe1bddddf8d23bd68d6975a738805f55c82fe488098a5d8040352",
+      "httpStatus": 200,
+      "finalURL": "https://thafarmaaitah.github.io/Bouncing-/assets/vendor/three-0.160.1/BufferGeometryUtils.js",
+      "actualBytes": 31922,
+      "actualSHA256": "b724892ed90fe1bddddf8d23bd68d6975a738805f55c82fe488098a5d8040352"
+    },
+    {
+      "path": "index.html",
+      "url": "https://thafarmaaitah.github.io/Bouncing-/index.html",
+      "status": "PASS",
+      "expectedBytes": 3535,
+      "expectedSHA256": "b38da8970d59199258b9fd0db4aeba3978024b8262a20a76f1533671ee77b07e",
+      "httpStatus": 200,
+      "finalURL": "https://thafarmaaitah.github.io/Bouncing-/index.html",
+      "actualBytes": 3535,
+      "actualSHA256": "b38da8970d59199258b9fd0db4aeba3978024b8262a20a76f1533671ee77b07e"
+    },
+    {
+      "path": "sky-rush-adventure.html",
+      "url": "https://thafarmaaitah.github.io/Bouncing-/sky-rush-adventure.html",
+      "status": "PASS",
+      "expectedBytes": 4309,
+      "expectedSHA256": "92003b9d6be74d6f9e7dc6ffaff44c1463918067c466bc5026c939602249101b",
+      "httpStatus": 200,
+      "finalURL": "https://thafarmaaitah.github.io/Bouncing-/sky-rush-adventure.html",
+      "actualBytes": 4309,
+      "actualSHA256": "92003b9d6be74d6f9e7dc6ffaff44c1463918067c466bc5026c939602249101b"
+    },
+    {
+      "path": "sky-rush-adventure-v28.html",
+      "url": "https://thafarmaaitah.github.io/Bouncing-/sky-rush-adventure-v28.html",
+      "status": "PASS",
+      "expectedBytes": 3458,
+      "expectedSHA256": "ad85b6dcee1c004ef91c4ffb0cf5c8f4d4aab7dd535ea1755fc9499206520bfe",
+      "httpStatus": 200,
+      "finalURL": "https://thafarmaaitah.github.io/Bouncing-/sky-rush-adventure-v28.html",
+      "actualBytes": 3458,
+      "actualSHA256": "ad85b6dcee1c004ef91c4ffb0cf5c8f4d4aab7dd535ea1755fc9499206520bfe"
+    },
+    {
+      "path": "review/v29-rc7/index.html",
+      "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc7/index.html",
+      "status": "PASS",
+      "expectedBytes": 3873,
+      "expectedSHA256": "67c4ba9027f2862dd6eea53e3676705ae35da1acd41b9b3da3d93f7b33b23ee0",
+      "httpStatus": 200,
+      "finalURL": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc7/index.html",
+      "actualBytes": 3873,
+      "actualSHA256": "67c4ba9027f2862dd6eea53e3676705ae35da1acd41b9b3da3d93f7b33b23ee0"
+    },
+    {
+      "path": "review/v29-rc8/index.html",
+      "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc8/index.html",
+      "status": "PASS",
+      "expectedBytes": 4078,
+      "expectedSHA256": "09d7623ac33bdb885c7ad970098002db7edd59f28221bbe3cc95527b700191cf",
+      "httpStatus": 200,
+      "finalURL": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc8/index.html",
+      "actualBytes": 4078,
+      "actualSHA256": "09d7623ac33bdb885c7ad970098002db7edd59f28221bbe3cc95527b700191cf"
+    },
+    {
+      "path": "review/v29-rc9/index.html",
+      "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc9/index.html",
+      "status": "PASS",
+      "expectedBytes": 4078,
+      "expectedSHA256": "6d864cef4663aebdadd39e370b8ce6fec6d6e214867feb1115bb5ecdcae7ce78",
+      "httpStatus": 200,
+      "finalURL": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc9/index.html",
+      "actualBytes": 4078,
+      "actualSHA256": "6d864cef4663aebdadd39e370b8ce6fec6d6e214867feb1115bb5ecdcae7ce78"
+    }
+  ],
+  "sessions": [
+    {
+      "name": "lava-390x844",
+      "caseName": "lava-390x844",
+      "iteration": 1,
+      "stage": "lava",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/index.html",
+      "status": "PASS",
+      "checks": [
+        "Published engine/canvas boot and enabled Start",
+        "Full-viewport canvas; four real direction buttons, centre control, Jump/Dash/Pause are visible, at least 44px and reachable inside canvas",
+        "Native forward-arrow tap advances visible route progress while the game is running",
+        "Native continuous forward-arrow → right → centre → release; current thumb/highlight feedback follows one contact; forward route progress advances",
+        "Normal UI Restart prepares a fresh course state after the successful glide",
+        "Native single Jump tap accepted in visible game message",
+        "Native Pause opens menu and freezes displayed timer",
+        "Native Resume closes menu and advances displayed timer",
+        "Parent information pauses stage; closing it leaves manual Resume",
+        "Native single Dash tap enters visible cooldown",
+        "End session returns to chooser and removes stage iframe",
+        "No page/request errors; observed requests are same-origin GET"
+      ],
+      "startupTimeline": [
+        {
+          "phase": "engine-ready-before-start",
+          "wallTime": "2026-12-27T09:16:30.668Z",
+          "performanceNow": 302.79999999999563,
+          "timerText": "0.0",
+          "timer": 0,
+          "readyHidden": false,
+          "startText": "Start playing",
+          "startDisabled": false,
+          "pauseDisabled": true,
+          "message": "Ready — tap Start playing!",
+          "status": "3D ready. Load your approved V4.1 GLB privately from your device. No upload.",
+          "visibilityState": "visible",
+          "hidden": false,
+          "hasFocus": false,
+          "activeElement": {
+            "tag": "BODY",
+            "id": ""
+          },
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "devicePixelRatio": 1
+          },
+          "canvas": {
+            "pixelWidth": 390,
+            "pixelHeight": 844,
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844
+          }
+        },
+        {
+          "phase": "after-start-tap",
+          "wallTime": "2026-12-27T09:16:30.732Z",
+          "performanceNow": 366.79999999999563,
+          "timerText": "0.0",
+          "timer": 0,
+          "readyHidden": true,
+          "startText": "Start playing",
+          "startDisabled": false,
+          "pauseDisabled": false,
+          "message": "Practice — try a jump, then follow the stars!",
+          "status": "3D ready. Load your approved V4.1 GLB privately from your device. No upload.",
+          "visibilityState": "visible",
+          "hidden": false,
+          "hasFocus": true,
+          "activeElement": {
+            "tag": "BUTTON",
+            "id": "startRun"
+          },
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "devicePixelRatio": 1
+          },
+          "canvas": {
+            "pixelWidth": 390,
+            "pixelHeight": 844,
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844
+          }
+        },
+        {
+          "phase": "start-state-observed",
+          "wallTime": "2026-12-27T09:16:30.735Z",
+          "performanceNow": 369.29999999999563,
+          "timerText": "0.0",
+          "timer": 0,
+          "readyHidden": true,
+          "startText": "Start playing",
+          "startDisabled": false,
+          "pauseDisabled": false,
+          "message": "Practice — try a jump, then follow the stars!",
+          "status": "3D ready. Load your approved V4.1 GLB privately from your device. No upload.",
+          "visibilityState": "visible",
+          "hidden": false,
+          "hasFocus": true,
+          "activeElement": {
+            "tag": "BUTTON",
+            "id": "startRun"
+          },
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "devicePixelRatio": 1
+          },
+          "canvas": {
+            "pixelWidth": 390,
+            "pixelHeight": 844,
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844
+          }
+        },
+        {
+          "phase": "await-first-timer-0",
+          "wallTime": "2026-12-27T09:16:30.736Z",
+          "performanceNow": 370.1999999999971,
+          "timerText": "0.0",
+          "timer": 0,
+          "readyHidden": true,
+          "startText": "Start playing",
+          "startDisabled": false,
+          "pauseDisabled": false,
+          "message": "Practice — try a jump, then follow the stars!",
+          "status": "3D ready. Load your approved V4.1 GLB privately from your device. No upload.",
+          "visibilityState": "visible",
+          "hidden": false,
+          "hasFocus": true,
+          "activeElement": {
+            "tag": "BUTTON",
+            "id": "startRun"
+          },
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "devicePixelRatio": 1
+          },
+          "canvas": {
+            "pixelWidth": 390,
+            "pixelHeight": 844,
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844
+          }
+        },
+        {
+          "phase": "await-first-timer-1",
+          "wallTime": "2026-12-27T09:16:30.849Z",
+          "performanceNow": 483.1999999999971,
+          "timerText": "0.1",
+          "timer": 0.1,
+          "readyHidden": true,
+          "startText": "Start playing",
+          "startDisabled": false,
+          "pauseDisabled": false,
+          "message": "Practice — try a jump, then follow the stars!",
+          "status": "3D ready. Load your approved V4.1 GLB privately from your device. No upload.",
+          "visibilityState": "visible",
+          "hidden": false,
+          "hasFocus": true,
+          "activeElement": {
+            "tag": "BODY",
+            "id": ""
+          },
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "devicePixelRatio": 1
+          },
+          "canvas": {
+            "pixelWidth": 390,
+            "pixelHeight": 844,
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844
+          }
+        }
+      ],
+      "layout": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "frame": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "canvas": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "pixelWidth": 390,
+          "pixelHeight": 844
+        },
+        "rects": {
+          "touchStick": {
+            "x": 20,
+            "y": 638,
+            "width": 180,
+            "height": 180,
+            "display": "block",
+            "visibility": "visible",
+            "opacity": 1,
+            "pointerEvents": "auto",
+            "childHit": true,
+            "parentHit": true
+          },
+          "jump": {
+            "x": 274,
+            "y": 722,
+            "width": 96,
+            "height": 96,
+            "display": "flex",
+            "visibility": "visible",
+            "opacity": 1,
+            "pointerEvents": "auto",
+            "childHit": true,
+            "parentHit": true
+          },
+          "dash": {
+            "x": 277,
+            "y": 651,
+            "width": 90,
+            "height": 48,
+            "display": "inline-block",
+            "visibility": "visible",
+            "opacity": 1,
+            "pointerEvents": "auto",
+            "childHit": true,
+            "parentHit": true
+          },
+          "pause": {
+            "x": 12,
+            "y": 10,
+            "width": 85.140625,
+            "height": 44,
+            "display": "block",
+            "visibility": "visible",
+            "opacity": 1,
+            "pointerEvents": "auto",
+            "childHit": true,
+            "parentHit": true
+          },
+          "forward": {
+            "x": 80.671875,
+            "y": 640,
+            "width": 58.65625,
+            "height": 58.65625,
+            "display": "flex",
+            "visibility": "visible",
+            "opacity": 1,
+            "pointerEvents": "auto",
+            "childHit": true,
+            "parentHit": true
+          },
+          "back": {
+            "x": 80.671875,
+            "y": 757.34375,
+            "width": 58.65625,
+            "height": 58.65625,
+            "display": "flex",
+            "visibility": "visible",
+            "opacity": 1,
+            "pointerEvents": "auto",
+            "childHit": true,
+            "parentHit": true
+          },
+          "left": {
+            "x": 22,
+            "y": 698.671875,
+            "width": 58.65625,
+            "height": 58.65625,
+            "display": "flex",
+            "visibility": "visible",
+            "opacity": 1,
+            "pointerEvents": "auto",
+            "childHit": true,
+            "parentHit": true
+          },
+          "right": {
+            "x": 139.34375,
+            "y": 698.671875,
+            "width": 58.65625,
+            "height": 58.65625,
+            "display": "flex",
+            "visibility": "visible",
+            "opacity": 1,
+            "pointerEvents": "auto",
+            "childHit": true,
+            "parentHit": true
+          }
+        },
+        "scrollWidth": 390,
+        "childWidth": 390
+      },
+      "screenshot": "lava-390x844-public-controls.png",
+      "forwardTap": {
+        "input": "Native Playwright chromium touchscreen.tap on the real forward button",
+        "progressBefore": 0,
+        "progressAfter": 0.3,
+        "progressUnit": "Displayed route-progress percent",
+        "timerBefore": 0.5,
+        "timerAfter": 1.2,
+        "readyHidden": true
+      },
+      "glide": {
+        "input": "Native Chromium CDP touch sequence; one contact and no pointer-up between direction changes",
+        "points": {
+          "forward": {
+            "x": 110,
+            "y": 669.328125
+          },
+          "right": {
+            "x": 164,
+            "y": 728
+          },
+          "centre": {
+            "x": 110,
+            "y": 728
+          }
+        },
+        "before": {
+          "held": [],
+          "thumbX": 0,
+          "thumbY": 0,
+          "active": false,
+          "progress": 0.3,
+          "timer": 1.2,
+          "readyHidden": true,
+          "pauseDisabled": false,
+          "message": "Practice — try a jump, then follow the stars!"
+        },
+        "forwardPressed": {
+          "held": [
+            "forward"
+          ],
+          "thumbX": 0,
+          "thumbY": -50.5625,
+          "active": true,
+          "progress": 1.5,
+          "timer": 1.4,
+          "readyHidden": true,
+          "pauseDisabled": false,
+          "message": "Practice — try a jump, then follow the stars!"
+        },
+        "forwardAdvanced": {
+          "held": [
+            "forward"
+          ],
+          "thumbX": 0,
+          "thumbY": -50.5625,
+          "active": true,
+          "progress": 3,
+          "timer": 1.5,
+          "readyHidden": true,
+          "pauseDisabled": false,
+          "message": "Practice — try a jump, then follow the stars!"
+        },
+        "right": {
+          "held": [
+            "right"
+          ],
+          "thumbX": 50.5625,
+          "thumbY": 0,
+          "active": true,
+          "progress": 4.3,
+          "timer": 1.5,
+          "readyHidden": true,
+          "pauseDisabled": false,
+          "message": "Practice — try a jump, then follow the stars!"
+        },
+        "centre": {
+          "held": [],
+          "thumbX": 0,
+          "thumbY": 0,
+          "active": true,
+          "progress": 4.3,
+          "timer": 1.6,
+          "readyHidden": true,
+          "pauseDisabled": false,
+          "message": "Practice — try a jump, then follow the stars!"
+        },
+        "released": {
+          "held": [],
+          "thumbX": 0,
+          "thumbY": 0,
+          "active": false,
+          "progress": 4.3,
+          "timer": 1.7,
+          "readyHidden": true,
+          "pauseDisabled": false,
+          "message": "Practice — try a jump, then follow the stars!"
+        }
+      },
+      "pause": {
+        "before": 1.1,
+        "after": 1.1,
+        "sampleMilliseconds": 400
+      },
+      "parentPause": {
+        "before": 1.4,
+        "after": 1.4,
+        "sampleMilliseconds": 400
+      },
+      "dashButtonText": "⚡ 4s",
+      "pageErrors": [],
+      "failedRequests": [],
+      "requests": [
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/index.html",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/session.css",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/goals-rc10.css",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/session-overlay-rc10.css",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/session.js",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/progress.js",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/lava-v29-candidate.html?mode=practice&goal=explorer",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/assets/sky-rush-v28.css",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/controls-ipad-rc3.css",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/result-flow-rc4.css",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/goals-rc10.css",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/guide-rc10.css",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/overlay-controls-rc10.css",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/assets/sky-rush-boot-v28.js",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/lava-rc10.js",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/touch-stick.js",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/guide.js",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/progress.js",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/assets/vendor/three-0.160.1/three.module.min.js",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/assets/vendor/three-0.160.1/GLTFLoader.js",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/local-model.js",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/assets/vendor/three-0.160.1/BufferGeometryUtils.js",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "name": "lava-1024x650",
+      "caseName": "lava-1024x650",
+      "iteration": 1,
+      "stage": "lava",
+      "viewport": {
+        "width": 1024,
+        "height": 650
+      },
+      "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/index.html",
+      "status": "PASS",
+      "checks": [
+        "Published engine/canvas boot and enabled Start",
+        "Full-viewport canvas; four real direction buttons, centre control, Jump/Dash/Pause are visible, at least 44px and reachable inside canvas",
+        "Native forward-arrow tap advances visible route progress while the game is running",
+        "Native continuous forward-arrow → right → centre → release; current thumb/highlight feedback follows one contact; forward route progress advances",
+        "Normal UI Restart prepares a fresh course state after the successful glide",
+        "Native single Jump tap accepted in visible game message",
+        "Native Pause opens menu and freezes displayed timer",
+        "Native Resume closes menu and advances displayed timer",
+        "Parent information pauses stage; closing it leaves manual Resume",
+        "Native single Dash tap enters visible cooldown",
+        "End session returns to chooser and removes stage iframe",
+        "No page/request errors; observed requests are same-origin GET"
+      ],
+      "startupTimeline": [
+        {
+          "phase": "engine-ready-before-start",
+          "wallTime": "2026-12-27T09:16:37.427Z",
+          "performanceNow": 375.6999999999971,
+          "timerText": "0.0",
+          "timer": 0,
+          "readyHidden": false,
+          "startText": "Start playing",
+          "startDisabled": false,
+          "pauseDisabled": true,
+          "message": "Ready — tap Start playing!",
+          "status": "3D ready. Load your approved V4.1 GLB privately from your device. No upload.",
+          "visibilityState": "visible",
+          "hidden": false,
+          "hasFocus": false,
+          "activeElement": {
+            "tag": "BODY",
+            "id": ""
+          },
+          "viewport": {
+            "width": 1024,
+            "height": 650,
+            "devicePixelRatio": 1
+          },
+          "canvas": {
+            "pixelWidth": 1024,
+            "pixelHeight": 650,
+            "x": 0,
+            "y": 0,
+            "width": 1024,
+            "height": 650
+          }
+        },
+        {
+          "phase": "after-start-tap",
+          "wallTime": "2026-12-27T09:16:37.499Z",
+          "performanceNow": 448.5,
+          "timerText": "0.0",
+          "timer": 0,
+          "readyHidden": true,
+          "startText": "Start playing",
+          "startDisabled": false,
+          "pauseDisabled": false,
+          "message": "Practice — try a jump, then follow the stars!",
+          "status": "3D ready. Load your approved V4.1 GLB privately from your device. No upload.",
+          "visibilityState": "visible",
+          "hidden": false,
+          "hasFocus": true,
+          "activeElement": {
+            "tag": "BUTTON",
+            "id": "startRun"
+          },
+          "viewport": {
+            "width": 1024,
+            "height": 650,
+            "devicePixelRatio": 1
+          },
+          "canvas": {
+            "pixelWidth": 1024,
+            "pixelHeight": 650,
+            "x": 0,
+            "y": 0,
+            "width": 1024,
+            "height": 650
+          }
+        },
+        {
+          "phase": "start-state-observed",
+          "wallTime": "2026-12-27T09:16:37.502Z",
+          "performanceNow": 451.1999999999971,
+          "timerText": "0.0",
+          "timer": 0,
+          "readyHidden": true,
+          "startText": "Start playing",
+          "startDisabled": false,
+          "pauseDisabled": false,
+          "message": "Practice — try a jump, then follow the stars!",
+          "status": "3D ready. Load your approved V4.1 GLB privately from your device. No upload.",
+          "visibilityState": "visible",
+          "hidden": false,
+          "hasFocus": true,
+          "activeElement": {
+            "tag": "BUTTON",
+            "id": "startRun"
+          },
+          "viewport": {
+            "width": 1024,
+            "height": 650,
+            "devicePixelRatio": 1
+          },
+          "canvas": {
+            "pixelWidth": 1024,
+            "pixelHeight": 650,
+            "x": 0,
+            "y": 0,
+            "width": 1024,
+            "height": 650
+          }
+        },
+        {
+          "phase": "await-first-timer-0",
+          "wallTime": "2026-12-27T09:16:37.503Z",
+          "performanceNow": 452.09999999999854,
+          "timerText": "0.0",
+          "timer": 0,
+          "readyHidden": true,
+          "startText": "Start playing",
+          "startDisabled": false,
+          "pauseDisabled": false,
+          "message": "Practice — try a jump, then follow the stars!",
+          "status": "3D ready. Load your approved V4.1 GLB privately from your device. No upload.",
+          "visibilityState": "visible",
+          "hidden": false,
+          "hasFocus": true,
+          "activeElement": {
+            "tag": "BUTTON",
+            "id": "startRun"
+          },
+          "viewport": {
+            "width": 1024,
+            "height": 650,
+            "devicePixelRatio": 1
+          },
+          "canvas": {
+            "pixelWidth": 1024,
+            "pixelHeight": 650,
+            "x": 0,
+            "y": 0,
+            "width": 1024,
+            "height": 650
+          }
+        },
+        {
+          "phase": "await-first-timer-1",
+          "wallTime": "2026-12-27T09:16:37.625Z",
+          "performanceNow": 573.5999999999985,
+          "timerText": "0.1",
+          "timer": 0.1,
+          "readyHidden": true,
+          "startText": "Start playing",
+          "startDisabled": false,
+          "pauseDisabled": false,
+          "message": "Practice — try a jump, then follow the stars!",
+          "status": "3D ready. Load your approved V4.1 GLB privately from your device. No upload.",
+          "visibilityState": "visible",
+          "hidden": false,
+          "hasFocus": true,
+          "activeElement": {
+            "tag": "BODY",
+            "id": ""
+          },
+          "viewport": {
+            "width": 1024,
+            "height": 650,
+            "devicePixelRatio": 1
+          },
+          "canvas": {
+            "pixelWidth": 1024,
+            "pixelHeight": 650,
+            "x": 0,
+            "y": 0,
+            "width": 1024,
+            "height": 650
+          }
+        }
+      ],
+      "layout": {
+        "viewport": {
+          "width": 1024,
+          "height": 650
+        },
+        "frame": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 650
+        },
+        "canvas": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 650,
+          "pixelWidth": 1024,
+          "pixelHeight": 650
+        },
+        "rects": {
+          "touchStick": {
+            "x": 28,
+            "y": 378,
+            "width": 240,
+            "height": 240,
+            "display": "block",
+            "visibility": "visible",
+            "opacity": 1,
+            "pointerEvents": "auto",
+            "childHit": true,
+            "parentHit": true
+          },
+          "jump": {
+            "x": 868,
+            "y": 490,
+            "width": 128,
+            "height": 128,
+            "display": "flex",
+            "visibility": "visible",
+            "opacity": 1,
+            "pointerEvents": "auto",
+            "childHit": true,
+            "parentHit": true
+          },
+          "dash": {
+            "x": 880,
+            "y": 415,
+            "width": 104,
+            "height": 52,
+            "display": "inline-block",
+            "visibility": "visible",
+            "opacity": 1,
+            "pointerEvents": "auto",
+            "childHit": true,
+            "parentHit": true
+          },
+          "pause": {
+            "x": 12,
+            "y": 10,
+            "width": 85.140625,
+            "height": 44,
+            "display": "block",
+            "visibility": "visible",
+            "opacity": 1,
+            "pointerEvents": "auto",
+            "childHit": true,
+            "parentHit": true
+          },
+          "forward": {
+            "x": 108.671875,
+            "y": 380,
+            "width": 78.65625,
+            "height": 78.65625,
+            "display": "flex",
+            "visibility": "visible",
+            "opacity": 1,
+            "pointerEvents": "auto",
+            "childHit": true,
+            "parentHit": true
+          },
+          "back": {
+            "x": 108.671875,
+            "y": 537.34375,
+            "width": 78.65625,
+            "height": 78.65625,
+            "display": "flex",
+            "visibility": "visible",
+            "opacity": 1,
+            "pointerEvents": "auto",
+            "childHit": true,
+            "parentHit": true
+          },
+          "left": {
+            "x": 30,
+            "y": 458.671875,
+            "width": 78.65625,
+            "height": 78.65625,
+            "display": "flex",
+            "visibility": "visible",
+            "opacity": 1,
+            "pointerEvents": "auto",
+            "childHit": true,
+            "parentHit": true
+          },
+          "right": {
+            "x": 187.34375,
+            "y": 458.671875,
+            "width": 78.65625,
+            "height": 78.65625,
+            "display": "flex",
+            "visibility": "visible",
+            "opacity": 1,
+            "pointerEvents": "auto",
+            "childHit": true,
+            "parentHit": true
+          }
+        },
+        "scrollWidth": 1024,
+        "childWidth": 1024
+      },
+      "screenshot": "lava-1024x650-public-controls.png",
+      "forwardTap": {
+        "input": "Native Playwright chromium touchscreen.tap on the real forward button",
+        "progressBefore": 0,
+        "progressAfter": 0.3,
+        "progressUnit": "Displayed route-progress percent",
+        "timerBefore": 0.7,
+        "timerAfter": 1.9,
+        "readyHidden": true
+      },
+      "glide": {
+        "input": "Native Chromium CDP touch sequence; one contact and no pointer-up between direction changes",
+        "points": {
+          "forward": {
+            "x": 148,
+            "y": 419.328125
+          },
+          "right": {
+            "x": 220,
+            "y": 498
+          },
+          "centre": {
+            "x": 148,
+            "y": 498
+          }
+        },
+        "before": {
+          "held": [],
+          "thumbX": 0,
+          "thumbY": 0,
+          "active": false,
+          "progress": 0.3,
+          "timer": 2,
+          "readyHidden": true,
+          "pauseDisabled": false,
+          "message": "Practice — try a jump, then follow the stars!"
+        },
+        "forwardPressed": {
+          "held": [
+            "forward"
+          ],
+          "thumbX": 0,
+          "thumbY": -69.1640625,
+          "active": true,
+          "progress": 2.4,
+          "timer": 2.2,
+          "readyHidden": true,
+          "pauseDisabled": false,
+          "message": "Practice — try a jump, then follow the stars!"
+        },
+        "forwardAdvanced": {
+          "held": [
+            "forward"
+          ],
+          "thumbX": 0,
+          "thumbY": -69.1640625,
+          "active": true,
+          "progress": 4,
+          "timer": 2.3,
+          "readyHidden": true,
+          "pauseDisabled": false,
+          "message": "Practice — try a jump, then follow the stars!"
+        },
+        "right": {
+          "held": [
+            "right"
+          ],
+          "thumbX": 69.1640625,
+          "thumbY": 0,
+          "active": true,
+          "progress": 6.4,
+          "timer": 2.4,
+          "readyHidden": true,
+          "pauseDisabled": false,
+          "message": "Practice — try a jump, then follow the stars!"
+        },
+        "centre": {
+          "held": [],
+          "thumbX": 0,
+          "thumbY": 0,
+          "active": true,
+          "progress": 6.4,
+          "timer": 2.6,
+          "readyHidden": true,
+          "pauseDisabled": false,
+          "message": "Practice — try a jump, then follow the stars!"
+        },
+        "released": {
+          "held": [],
+          "thumbX": 0,
+          "thumbY": 0,
+          "active": false,
+          "progress": 6.4,
+          "timer": 2.7,
+          "readyHidden": true,
+          "pauseDisabled": false,
+          "message": "Practice — try a jump, then follow the stars!"
+        }
+      },
+      "pause": {
+        "before": 1.2,
+        "after": 1.2,
+        "sampleMilliseconds": 400
+      },
+      "parentPause": {
+        "before": 1.5,
+        "after": 1.5,
+        "sampleMilliseconds": 400
+      },
+      "dashButtonText": "⚡ 4s",
+      "pageErrors": [],
+      "failedRequests": [],
+      "requests": [
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/index.html",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/session.css",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/goals-rc10.css",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/session-overlay-rc10.css",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/session.js",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/progress.js",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/lava-v29-candidate.html?mode=practice&goal=explorer",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/assets/sky-rush-v28.css",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/controls-ipad-rc3.css",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/result-flow-rc4.css",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/goals-rc10.css",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/guide-rc10.css",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/overlay-controls-rc10.css",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/assets/sky-rush-boot-v28.js",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/lava-rc10.js",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/touch-stick.js",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/guide.js",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/progress.js",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/assets/vendor/three-0.160.1/three.module.min.js",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/assets/vendor/three-0.160.1/GLTFLoader.js",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/review/v29-rc10/local-model.js",
+          "method": "GET"
+        },
+        {
+          "url": "https://thafarmaaitah.github.io/Bouncing-/assets/vendor/three-0.160.1/BufferGeometryUtils.js",
+          "method": "GET"
+        }
+      ]
+    }
+  ],
+  "notExecuted": [
+    "Simultaneous movement/action contacts in this public verifier; focused candidate tests cover those separately",
+    "World-coordinate assertions for all four directions in this uninstrumented public verifier",
+    "Physical iPad/iPhone Safari, hardware latency and touch comfort",
+    "Private V4.1 appearance or model-session transfer",
+    "Complete route playthrough, child enjoyment and long sessions"
+  ],
+  "summary": {
+    "filesPassed": 28,
+    "filesFailed": 0,
+    "sessionsPassed": 2,
+    "sessionsFailed": 0,
+    "requestedSessions": 2
+  }
+}

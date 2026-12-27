@@ -1,0 +1,188 @@
+# Review comparison only. RC9 stays unchanged; do not apply over RC9.
+# Version labels and HTML tag line breaks are normalized for readable review.
+--- review/v29-rc9/lava-v29-candidate.html (normalized for review)
++++ review/v29-rc10/lava-v29-candidate.html
+@@ -54,7 +54,7 @@
+ </header>
+ <h3>Lava Rush · V29 RC10</h3>
+ <p>Collect 5 stars and reach the glowing finish.</p>
+-<p>Hold an arrow to move, or drag the centre. Release to stop. Tap JUMP over gaps; use DASH for a quick burst.</p>
++<p>Hold an arrow, then slide your thumb to steer. Return to the centre or release to stop. Tap JUMP; use DASH for a quick burst.</p>
+ <p class="keyboardHelp">Keyboard: arrows / WASD · Space to jump · Shift / E to dash.</p>
+ <p class="avatarNote">Choose your original V4.1 girl below, or try the course with the marker.</p>
+ <div id="top">
+@@ -89,7 +89,7 @@
+ </div>
+ </div>
+ <div id="controls" aria-label="Game controls">
+-<div id="touchStick" aria-label="Movement controls. Hold an arrow to move, or drag the centre. Release to stop.">
++<div id="touchStick" aria-label="Movement controls. Press an arrow or the centre and slide to steer. Return to the centre or release to stop.">
+ <button class="stickArrow up" type="button" data-dir="forward" aria-label="Move forward">▲</button>
+ <button class="stickArrow left" type="button" data-dir="left" aria-label="Move left">◀</button>
+ <button class="stickArrow down" type="button" data-dir="back" aria-label="Move back">▼</button>
+--- review/v29-rc9/overlay-controls-rc9.css (normalized for review)
++++ review/v29-rc10/overlay-controls-rc10.css
+@@ -7,7 +7,7 @@
+ #controls{position:absolute;inset:0;display:block;width:auto;height:auto;padding:0;min-width:0;background:none;pointer-events:none;z-index:12;touch-action:none}
+ #touchStick{position:absolute;left:max(var(--edge),env(safe-area-inset-left));bottom:var(--control-bottom);width:var(--stick-size);height:var(--stick-size);border:2px solid #ffffff70;border-radius:50%;background:#14243a40;box-shadow:inset 0 0 0 7px #11203a25,0 2px 14px #10223b24;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+ #touchStick.is-active{border-color:#c4fff4c9;background:#14243a65;cursor:grabbing}
+-#touchStick [data-stick-thumb]{position:absolute;left:50%;top:50%;width:38%;height:38%;margin:-19% 0 0 -19%;border:2px solid #ffffffa6;border-radius:50%;background:#e4f6ff55;box-shadow:0 2px 10px #0716294d;transform:translate(var(--stick-x,0px),var(--stick-y,0px));pointer-events:none}
++#touchStick [data-stick-thumb]{position:absolute;z-index:3;left:50%;top:50%;width:38%;height:38%;margin:-19% 0 0 -19%;border:2px solid #ffffffa6;border-radius:50%;background:#e4f6ff55;box-shadow:0 2px 10px #0716294d;transform:translate(var(--stick-x,0px),var(--stick-y,0px));pointer-events:none}
+ #touchStick .stickArrow{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;width:33.333%;height:33.333%;min-width:44px;min-height:44px;margin:0;padding:0;border:1px solid #ffffff91;border-radius:50%;background:#17375db5;color:#fff;font-size:25px;line-height:1;text-shadow:0 1px 3px #0c203c;box-shadow:none;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
+ #touchStick .stickArrow.up{top:0;left:50%;transform:translateX(-50%)}#touchStick .stickArrow.down{bottom:0;left:50%;transform:translateX(-50%)}#touchStick .stickArrow.left{left:0;top:50%;transform:translateY(-50%)}#touchStick .stickArrow.right{right:0;top:50%;transform:translateY(-50%)}
+ #touchStick .stickArrow.is-held{background:#63d6d4df;border-color:#fff;color:#072d42;box-shadow:0 0 0 3px #d2fff4b3}
+--- review/v29-rc9/storm-v29-candidate.html (normalized for review)
++++ review/v29-rc10/storm-v29-candidate.html
+@@ -54,7 +54,7 @@
+ </header>
+ <h3>Storm Circuit · V29 RC10</h3>
+ <p>Collect 5 stars and reach the glowing finish.</p>
+-<p>Hold an arrow to move, or drag the centre. Release to stop. Tap JUMP over gaps; use DASH for a quick burst.</p>
++<p>Hold an arrow, then slide your thumb to steer. Return to the centre or release to stop. Tap JUMP; use DASH for a quick burst.</p>
+ <p class="keyboardHelp">Keyboard: arrows / WASD · Space to jump · Shift / E to dash.</p>
+ <p class="avatarNote">Choose your original V4.1 girl below, or try the course with the marker.</p>
+ <div id="top">
+@@ -89,7 +89,7 @@
+ </div>
+ </div>
+ <div id="controls" aria-label="Game controls">
+-<div id="touchStick" aria-label="Movement controls. Hold an arrow to move, or drag the centre. Release to stop.">
++<div id="touchStick" aria-label="Movement controls. Press an arrow or the centre and slide to steer. Return to the centre or release to stop.">
+ <button class="stickArrow up" type="button" data-dir="forward" aria-label="Move forward">▲</button>
+ <button class="stickArrow left" type="button" data-dir="left" aria-label="Move left">◀</button>
+ <button class="stickArrow down" type="button" data-dir="back" aria-label="Move back">▼</button>
+--- review/v29-rc9/touch-stick.js (normalized for review)
++++ review/v29-rc10/touch-stick.js
+@@ -1,4 +1,4 @@
+-// RC10: real direction buttons plus the existing drag area.
++// RC10: arrow presses can become a continuous thumb gesture without lifting.
+ // step() must run AFTER each fixed simulation update. A released press that
+ // has not reached an update is consumed once; held contacts remain active.
+ export function bindTouchStick(element, { onChange, canMove }) {
+@@ -9,6 +9,8 @@
+   const buttons = [...element.querySelectorAll('button[data-dir]')]
+     .filter(button => allowed.has(button.dataset.dir));
+   let dragOwner = null;
++  let visualOwner = null;
++  const STEER_THRESHOLD = 8; // CSS pixels from the initial press.
+   let emitted = new Set();
+ 
+   const listen = (target, name, handler, options) => {
+@@ -31,12 +33,12 @@
+     onChange([...next]);
+   };
+   const paint = () => {
+-    const drag = dragOwner === null ? null : contacts.get(dragOwner);
++    const drag = visualOwner === null ? null : contacts.get(visualOwner);
+     element.style.setProperty('--stick-x', `${drag?.thumbX || 0}px`);
+     element.style.setProperty('--stick-y', `${drag?.thumbY || 0}px`);
+     element.classList.toggle('is-active', contacts.size > 0);
+     for (const button of buttons) {
+-      button.classList.toggle('is-held', [...contacts.values()].some(contact => contact.button === button));
++      button.classList.toggle('is-held', [...contacts.values()].some(contact => contact.held.has(button.dataset.dir)));
+     }
+   };
+   const releaseCapture = contact => {
+@@ -50,6 +52,7 @@
+     contacts.clear();
+     released.clear();
+     dragOwner = null;
++    visualOwner = null;
+     paint();
+     publish();
+     for (const contact of previous) releaseCapture(contact);
+@@ -59,6 +62,10 @@
+     if (!contact) return;
+     contacts.delete(key);
+     if (dragOwner === key) dragOwner = null;
++    if (visualOwner === key) {
++      visualOwner = null;
++      for (const remainingKey of contacts.keys()) visualOwner = remainingKey;
++    }
+     // Normal release keeps only input that no simulation update has consumed.
+     // Cancellation and unexpected capture loss never leave a pending action.
+     if (!cancelled && canMove()) for (const direction of contact.pending) released.add(direction);
+@@ -66,14 +73,21 @@
+     publish();
+     releaseCapture(contact);
+   };
+-  const updateDrag = (contact, x, y) => {
+-    if (!canMove()) { reset(); return; }
++  const geometry = () => {
+     const rect = element.getBoundingClientRect();
+-    if (rect.width <= 0 || rect.height <= 0) { finish(contact.key, true); return; }
++    if (rect.width <= 0 || rect.height <= 0) return null;
+     const thumbRect = element.querySelector('[data-stick-thumb]')?.getBoundingClientRect();
+     const radius = thumbRect
+       ? Math.max(12, (Math.min(rect.width, rect.height) - Math.max(thumbRect.width, thumbRect.height)) / 2 - 6)
+       : Math.min(rect.width, rect.height) * .32;
++    return { rect, radius };
++  };
++  const updateDrag = (contact, x, y) => {
++    if (!canMove()) { reset(); return; }
++    const measured = geometry();
++    if (!measured) { finish(contact.key, true); return; }
++    const { rect, radius } = measured;
++    visualOwner = contact.key;
+     const dx = x - rect.left - rect.width / 2;
+     const dy = y - rect.top - rect.height / 2;
+     const distance = Math.hypot(dx, dy);
+@@ -92,15 +106,30 @@
+     paint();
+     publish();
+   };
++  const move = (contact, x, y) => {
++    // Small finger motion preserves the labelled button press. Once steering
++    // starts, the same contact follows the circle until released or cancelled.
++    if (!contact.steering) {
++      if (Math.hypot(x - contact.startX, y - contact.startY) < STEER_THRESHOLD) return;
++      contact.steering = true;
++    }
++    updateDrag(contact, x, y);
++  };
+   const begin = (kind, id, target, x, y) => {
+     const key = `${kind}:${id}`;
+     if (!canMove() || contacts.has(key) || contacts.size >= 16) return false;
+     const button = buttonAt(target);
+     if (!button && dragOwner !== null) return false;
+     const held = new Set(button ? [button.dataset.dir] : []);
+-    const contact = { key, kind, id, button, target: button || element, held, pending: new Set(held), thumbX: 0, thumbY: 0 };
++    const contact = { key, kind, id, button, target: button || element, held, pending: new Set(held), thumbX: 0, thumbY: 0, startX: x, startY: y, steering: !button };
+     contacts.set(key, contact);
++    visualOwner = key;
+     if (!button) dragOwner = key;
++    else {
++      const radius = geometry()?.radius || 0;
++      contact.thumbX = button.dataset.dir === 'left' ? -radius : button.dataset.dir === 'right' ? radius : 0;
++      contact.thumbY = button.dataset.dir === 'forward' ? -radius : button.dataset.dir === 'back' ? radius : 0;
++    }
+     if (kind === 'pointer') {
+       try { contact.target.setPointerCapture(id); } catch (_) { /* Window listeners still cover release. */ }
+     }
+@@ -110,7 +139,7 @@
+   };
+ 
+   element.setAttribute('role', 'group');
+-  if (!element.hasAttribute('aria-label')) element.setAttribute('aria-label', 'Movement controls. Hold an arrow or drag the center to move; release to stop.');
++  if (!element.hasAttribute('aria-label')) element.setAttribute('aria-label', 'Movement controls. Press an arrow, then slide to steer without lifting; return to the center or release to stop.');
+   paint();
+ 
+   if (window.PointerEvent) {
+@@ -125,7 +154,7 @@
+       if (!contact) return;
+       prevent(event);
+       if (!canMove()) { reset(); return; }
+-      if (!contact.button) updateDrag(contact, event.clientX, event.clientY);
++      move(contact, event.clientX, event.clientY);
+     }, { capture: true, passive: false });
+     for (const name of ['pointerup', 'pointercancel']) {
+       listen(window, name, event => {
+@@ -155,7 +184,7 @@
+         if (!contact) continue;
+         prevent(event);
+         if (!canMove()) { reset(); return; }
+-        if (!contact.button) updateDrag(contact, touch.clientX, touch.clientY);
++        move(contact, touch.clientX, touch.clientY);
+       }
+     }, { capture: true, passive: false });
+     for (const name of ['touchend', 'touchcancel']) {

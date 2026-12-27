@@ -1,0 +1,90 @@
+{
+  "candidateCommit": "f6effa00820342b7f312d84e582f2ea485a4170c",
+  "files": [
+    {
+      "path": "review/v29-rc10/controls-ipad-rc3.css",
+      "bytes": 1080,
+      "sha256": "5c079a5c26b03290d3403a7d4c81b78fb074ce303fed75b779bf1702bb0a9bb2"
+    },
+    {
+      "path": "review/v29-rc10/goals-rc10.css",
+      "bytes": 2120,
+      "sha256": "7fe950ec32792fcd0f45ddd5598c1c519e651a852556cc7253dc8b24948c60de"
+    },
+    {
+      "path": "review/v29-rc10/guide-rc10.css",
+      "bytes": 773,
+      "sha256": "ef93d1342bcdf7e3acde1344d63b4eb347ca0bc22b0f9c329a2464c764c7b157"
+    },
+    {
+      "path": "review/v29-rc10/guide.js",
+      "bytes": 465,
+      "sha256": "05a2469b64d702e885da8738f7a423049ce8c2c1b7e8532800bf550c542b65f4"
+    },
+    {
+      "path": "review/v29-rc10/index.html",
+      "bytes": 4083,
+      "sha256": "f0c9c5079a70c6e954c7c87c8eaad5d287969acb017f21b4fb030434dd65cc47"
+    },
+    {
+      "path": "review/v29-rc10/lava-rc10.js",
+      "bytes": 41077,
+      "sha256": "7babdacee029e44dc06e1278d1c52f676f174d578577a2b8dff3bcdd9d61e102"
+    },
+    {
+      "path": "review/v29-rc10/lava-v29-candidate.html",
+      "bytes": 10444,
+      "sha256": "d1c0c8d430df0d6d0f28efe2222b3b14e599cd18cb9556c7d993bcb49f62177c"
+    },
+    {
+      "path": "review/v29-rc10/local-model.js",
+      "bytes": 1291,
+      "sha256": "22f176b03437338f20a238a933e529ab4b2c7117912b7b602090cbc28b628eea"
+    },
+    {
+      "path": "review/v29-rc10/overlay-controls-rc10.css",
+      "bytes": 9697,
+      "sha256": "36231cdb5814127e5405454e04372e058c52af03bc66eacc28799193297b1bab"
+    },
+    {
+      "path": "review/v29-rc10/progress.js",
+      "bytes": 1800,
+      "sha256": "0de0552b2a71cad963d01f8abf265851ad349489b87e6fdcf406b73d06e30404"
+    },
+    {
+      "path": "review/v29-rc10/result-flow-rc4.css",
+      "bytes": 1986,
+      "sha256": "fae21e4b9ecd75a3c861c739208ccb97c6d6d89ee2e4697722b09275f1ac9039"
+    },
+    {
+      "path": "review/v29-rc10/session-overlay-rc10.css",
+      "bytes": 1012,
+      "sha256": "f7cbee41b5d8fa589efdc4c78d8c2e1e825eae6a3f7f2f5744aa5886d4304fcc"
+    },
+    {
+      "path": "review/v29-rc10/session.css",
+      "bytes": 2426,
+      "sha256": "aa618cc8d9e2ef2972d1200d20586eea8d919e75cc607e073d77736d69b9ba93"
+    },
+    {
+      "path": "review/v29-rc10/session.js",
+      "bytes": 5486,
+      "sha256": "430a4da182f1b72f7721fe452d77ddd6d2b87640ef65d236d69fd4491228da66"
+    },
+    {
+      "path": "review/v29-rc10/storm-rc10.js",
+      "bytes": 41130,
+      "sha256": "1fe5e6e10fc6c259a03780973a5ce29160d45f85ab1fdd1814af073a4b3ee92e"
+    },
+    {
+      "path": "review/v29-rc10/storm-v29-candidate.html",
+      "bytes": 10466,
+      "sha256": "90167bdd5441081044b253d46a149ea66cdf67b6d7475b19a38af19d4c112586"
+    },
+    {
+      "path": "review/v29-rc10/touch-stick.js",
+      "bytes": 9521,
+      "sha256": "c0ec84193817d738ea9bbc2495af11068d77d0689be365cf4e7500080f268ddc"
+    }
+  ]
+}
