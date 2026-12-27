@@ -1,0 +1,620 @@
+# RC8 to RC9 source comparison only; not an apply-to-RC8 patch.
+# RC9 is additive. Keep every RC8 file unchanged.
+--- review/v29-rc8/goals-rc8.css
++++ review/v29-rc9/goals-rc9.css
+@@ -1,2 +1,2 @@
+-/* RC8 adds goals and progress UI, never gameplay physics. */
++/* RC9 adds goals and progress UI, never gameplay physics. */
+ #hub{flex:1;min-height:0;margin:0 auto;padding-top:18px;padding-bottom:32px}#hub h1{font-size:clamp(28px,4vw,46px);margin-bottom:10px}.stages{margin:16px 0}.stage{min-height:150px}.goals{border:0;padding:0;margin:18px 0 8px}.goals legend{font-weight:800;margin-bottom:8px}.goalChoices{display:flex;flex-wrap:wrap;gap:10px}.goalChoice{display:flex;align-items:center;gap:9px;min-height:48px;border:1px solid #7b91c0;border-radius:12px;padding:8px 14px;background:#1d3159;cursor:pointer}.goalChoice input{width:20px;height:20px;accent-color:#ffe878}.goalChoice:has(input:checked){border-color:#ffe878;background:#354367}.goalChoice:focus-within{outline:3px solid #ffe878}.goalExplanation{font-size:13px;color:#d2e4f8;margin:8px 0}.progressBoard{border-top:1px solid #49658a;padding-top:14px}.progressBoard h2{font-size:21px;margin:0 0 8px}.progressGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.islandCard{border:1px solid #5b729d;border-radius:16px;padding:12px;background:#192c50}.islandCard.powered{border-color:#73e6ba;background:#203e52}.islandName{font-weight:800}.islandState{font-size:12px;color:#bed8ed;margin:3px 0 9px}.badges{display:flex;flex-wrap:wrap;gap:6px}.badge{font-size:12px;border:1px solid #5f759b;padding:5px 8px;border-radius:10px;color:#c5d3e9}.badge.earned{background:#36502f;border-color:#b5e87e;color:#f0ffd7}#progressNote{font-size:12px;color:#c1d4ed}.goalNote{font-size:13px;color:#d8f5ff;line-height:1.35;max-width:42em}.resultAchievements{font-size:14px;line-height:1.4;padding:8px 12px;background:#263e59;border:1px solid #6688ac;border-radius:12px}.resultAchievements:empty{display:none}#resultGoal{font-weight:700;font-size:14px}#resultOverlay .resultCard{max-height:calc(100dvh - 24px);overflow:auto}@media(max-width:480px){.progressGrid{grid-template-columns:1fr}.goalChoice{flex:1;padding:8px;font-size:14px}#hub .stage{min-height:150px}.goalNote{font-size:12px}}@media(max-height:500px){#hub h1{font-size:28px}.goals{margin:10px 0}.resultAchievements{font-size:12px;padding:5px 8px}.goalNote{font-size:11px}}
+--- review/v29-rc8/index.html
++++ review/v29-rc9/index.html
+@@ -1,8 +1,8 @@
+-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' blob: data:; font-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; media-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Sky Rush Adventure · RC8</title><link rel="stylesheet" href="./session.css"><link rel="stylesheet" href="./goals-rc8.css"><link rel="stylesheet" href="./session-overlay-rc8.css"></head><body>
+-<header id="sessionBar"><strong>Sky Rush <small>RC8 review</small></strong><span id="sessionStatus" role="status">Single-player · No chat · No purchases</span><button id="parentInfo">Parent information</button><button id="endSession" hidden>End session</button></header>
++<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' blob: data:; font-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; media-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Sky Rush Adventure · RC9</title><link rel="stylesheet" href="./session.css"><link rel="stylesheet" href="./goals-rc9.css"><link rel="stylesheet" href="./session-overlay-rc9.css"></head><body>
++<header id="sessionBar"><strong>Sky Rush <small>RC9 review</small></strong><span id="sessionStatus" role="status">Single-player · No chat · No purchases</span><button id="parentInfo">Parent information</button><button id="endSession" hidden>End session</button></header>
+ <main id="hub"><p class="eyebrow">YOUR NEXT ADVENTURE</p><h1>Jump. Explore.<br>Reach the stars.</h1><p>Restore the light to two islands. Five stars in each. Play at your pace.</p><label class="mode">Play mode <select id="sessionMode"><option value="practice">Practice</option><option value="challenge">Time Challenge</option></select></label>
+ <fieldset class="goals"><legend>Choose your goal</legend><div class="goalChoices"><label class="goalChoice"><input type="radio" name="goal" value="explorer" checked>★ Star explorer</label><label class="goalChoice"><input type="radio" name="goal" value="clean">◇ Clean run</label></div><p id="goalHelp" class="goalExplanation">Collect all five stars and finish.</p></fieldset><div class="stages"><button class="stage lava" data-stage="lava"><span aria-hidden="true">▲</span><strong>Lava Rush</strong><small>Jump across the glowing islands</small><b>PLAY →</b></button><button class="stage storm" data-stage="storm"><span aria-hidden="true">ϟ</span><strong>Storm Circuit</strong><small>Find your rhythm on moving platforms</small><b>PLAY →</b></button></div>
+ <section class="progressBoard" aria-labelledby="progressTitle"><h2 id="progressTitle">Your islands · <span id="badgeCount">0 / 6</span> badges</h2><div id="progressGrid" class="progressGrid"></div><p id="progressNote">Saved on this device. No daily streaks, purchases or lost rewards for taking a break.</p></section><p id="hubNote">Your original V4.1 file can be selected inside a stage. It stays only in this tab session, not on our server.</p><p class="review">Review build — previous versions are unchanged.</p><p class="note">New: movement and jump controls sit over the game view. Drag the movement circle and release to stop. Pause opens character, mode and restart options. Optional Show next platform is on each stage’s Start / Pause screen. It guides your route, not your jump. Guided attempts earn Star explorer only; no best-time record. The guide starts off in each new stage and is not stored.</p></main>
+ <div id="gameSlot" hidden></div>
+-<dialog id="privacy"><h2>Parent information</h2><p>This review is single-player: no chat, player accounts, purchases, ads or analytics scripts.</p><p>Your selected character is kept in this tab’s memory and passed locally between the two stages. End session or reload this page to clear it. It is not uploaded or saved in browser storage.</p><p>Best times and six earned-badge flags for this version are stored on this device. No names, profiles, dates or character files are stored with progress. They may disappear when browser data is cleared. The hosting provider still receives ordinary website requests and may keep access logs.</p><p>Imported GLB files must be self-contained and no larger than 20 MB. External model resources are blocked. This is not a guarantee against every online or device risk.</p><button id="clearRecords">Delete RC8 progress and best times</button><button id="closePrivacy">Back</button><p id="privacyStatus" role="status"></p></dialog>
++<dialog id="privacy"><h2>Parent information</h2><p>This review is single-player: no chat, player accounts, purchases, ads or analytics scripts.</p><p>Your selected character is kept in this tab’s memory and passed locally between the two stages. End session or reload this page to clear it. It is not uploaded or saved in browser storage.</p><p>Best times and six earned-badge flags for this version are stored on this device. No names, profiles, dates or character files are stored with progress. They may disappear when browser data is cleared. The hosting provider still receives ordinary website requests and may keep access logs.</p><p>Imported GLB files must be self-contained and no larger than 20 MB. External model resources are blocked. This is not a guarantee against every online or device risk.</p><button id="clearRecords">Delete RC9 progress and best times</button><button id="closePrivacy">Back</button><p id="privacyStatus" role="status"></p></dialog>
+ <script type="module" src="./session.js"></script></body></html>--- review/v29-rc8/lava-rc8.js
++++ review/v29-rc9/lava-rc9.js
+@@ -44,7 +44,7 @@
+ const markerRing=new THREE.Mesh(new THREE.TorusGeometry(.55,.06,8,28),new THREE.MeshBasicMaterial({color:'#fff4a1'}));markerRing.rotation.x=-Math.PI/2;markerRing.position.y=.1;player.add(markerRing);
+ let mixer=null,clipMap={},approvedModel=null;
+ let modelLoadSequence=0,sessionPending=false;
+-function sessionSend(message){if(window.parent!==window)window.parent.postMessage({channel:'sky-rc8',...message},location.origin)}
++function sessionSend(message){if(window.parent!==window)window.parent.postMessage({channel:'sky-rc9',...message},location.origin)}
+ function disposeModel(model){if(!model)return;model.traverse(node=>{node.geometry?.dispose();for(const material of (Array.isArray(node.material)?node.material:[node.material]))if(material){for(const value of Object.values(material))if(value?.isTexture)value.dispose();material.dispose();}})}
+ async function loadApprovedFile(file,share=true){
+  if(!(file instanceof Blob)||file.size>20*1024*1024){status.textContent='Use the original self-contained GLB, up to 20 MB.';return}
+@@ -73,29 +73,17 @@
+ document.getElementById('approvedFile').addEventListener('change',e=>{const file=e.target.files?.[0];if(file)loadApprovedFile(file)});
+ 
+ 
+-const keys=new Set(), keyboardDirs=new Set(), pointerDirs=new Map();
++const keys=new Set(), keyboardDirs=new Set();
+ const stickDirs=new Set();let touchStick=null;
+ let lastClip='',currentAction=null;
+ function playMotion(name){if(!mixer)return;const candidates=name==='walk'?['run','walk-casual','walk']:name==='idle'?['idle']:['jump'];const key=candidates.find(k=>clipMap[k]);if(!key||key===lastClip)return;const action=mixer.clipAction(clipMap[key]);action.reset().fadeIn(.12).play();if(currentAction&&currentAction!==action)currentAction.fadeOut(.12);currentAction=action;lastClip=key;}
+-function syncDirection(dir){if(keyboardDirs.has(dir)||stickDirs.has(dir)||[...pointerDirs.values()].includes(dir))keys.add(dir);else keys.delete(dir)}
+-function clearInput(){touchStick?.reset();keys.clear();keyboardDirs.clear();pointerDirs.clear();stickDirs.clear()}
+-function bind(btn){
+- const dir=btn.dataset.dir;
+- if(window.PointerEvent){
+-  btn.addEventListener('pointerdown',e=>{if(e.cancelable)e.preventDefault();if(!running)return;pointerDirs.set(e.pointerId,dir);syncDirection(dir);try{btn.setPointerCapture(e.pointerId)}catch(_){}});
+-  const release=e=>{pointerDirs.delete(e.pointerId);syncDirection(dir)};
+-  ['pointerup','pointercancel','lostpointercapture'].forEach(name=>btn.addEventListener(name,release));
+- }else{
+-  btn.addEventListener('touchstart',e=>{e.preventDefault();if(!running)return;for(const t of e.changedTouches)pointerDirs.set(t.identifier,dir);syncDirection(dir)},{passive:false});
+-  const release=e=>{if(e.cancelable)e.preventDefault();for(const t of e.changedTouches)pointerDirs.delete(t.identifier);syncDirection(dir)};
+-  btn.addEventListener('touchend',release,{passive:false});btn.addEventListener('touchcancel',release,{passive:false});
+- }
+-}
+-document.querySelectorAll('[data-dir]').forEach(bind);
++function syncDirection(dir){if(keyboardDirs.has(dir)||stickDirs.has(dir))keys.add(dir);else keys.delete(dir)}
++function clearInput(){touchStick?.reset();keys.clear();keyboardDirs.clear();stickDirs.clear()}
+ const directionCodes={ArrowUp:'forward',KeyW:'forward',ArrowDown:'back',KeyS:'back',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right'};
+ function isFormTarget(target){return target instanceof Element&&!!target.closest('input,select,textarea,[contenteditable="true"]')}
+ addEventListener('keydown',e=>{
+  if(isFormTarget(e.target))return;
++ if(e.target instanceof Element&&e.target.closest('#touchStick button')&&['Space','Enter'].includes(e.code))return;
+  if(e.code==='Escape'){e.preventDefault();if(running)pauseGame();return}
+  if(!running)return;
+  const dir=directionCodes[e.code];
+@@ -120,13 +108,13 @@
+ const FIXED_DT=1/60,MAX_FRAME=.75,MAX_STEPS=45;
+ let accumulator=0;
+ const readyOverlay=document.getElementById('readyOverlay'),startRun=document.getElementById('startRun'),pauseButton=document.getElementById('pause');
+-// RC8 adds a separate input source; the existing movement and physics remain unchanged.
++// RC9 reads held arrows and consumes a short tap once per fixed simulation step.
+ touchStick=bindTouchStick(document.getElementById('touchStick'),{
+  canMove:()=>running&&!won&&!contextLost,
+  onChange:directions=>{stickDirs.clear();for(const dir of directions)stickDirs.add(dir);for(const dir of ['forward','back','left','right'])syncDirection(dir)}
+ });
+ 
+-// RC8: terminal outcomes are distinct from Pause; existing physics and character loader are retained.
++// RC9: terminal outcomes are distinct from Pause; existing physics and character loader are retained.
+ const resultOverlay=document.getElementById('resultOverlay');
+ // Keep full-screen dialogs above the isolated canvas and touch controls.
+ document.body.append(resultOverlay);document.body.append(document.getElementById('bootError'));
+@@ -177,7 +165,7 @@
+ function hideResult(){
+  if(resultOverlay.contains(document.activeElement))document.activeElement.blur();
+  resultOverlay.hidden=true;missingStars.hidden=true;resultNavigating=false;
+- document.querySelectorAll('#pad button,#jump').forEach(b=>b.disabled=false);
++ document.querySelectorAll('#touchStick button,#jump').forEach(b=>b.disabled=false);
+ }
+ function startGame(){
+  if(contextLost||won||sessionPending)return;
+@@ -190,7 +178,7 @@
+  if(!resultOverlay.hidden)return;
+  running=false;guideGroup.visible=false;clearInput();cancelDash();jumpBuffer=0;coyote=0;lastFrame=null;accumulator=0;
+  readyOverlay.hidden=true;missingStars.hidden=true;pauseButton.disabled=true;
+- document.querySelectorAll('#pad button,#jump,#dash').forEach(b=>b.disabled=true);
++ document.querySelectorAll('#touchStick button,#jump,#dash').forEach(b=>b.disabled=true);
+  const success=kind==='complete';
+  const goalLine=document.getElementById('resultGoal'),badgeLine=document.getElementById('resultAchievements');
+  badgeLine.textContent='';goalLine.textContent='Your earned badges stay yours. Try again when you are ready.';
+@@ -265,7 +253,7 @@
+ }
+ document.getElementById('retryCheckpoint').onclick=retryCheckpoint;
+ function reset(){resetGuideAttempt();attemptSetbacks=0;attemptRetries=0;hideResult();accumulator=0;running=false;hasStarted=false;runEligible=true;simTime=0;lastFrame=null;readyOverlay.hidden=false;startRun.textContent='Start playing';pauseButton.disabled=true;player.rotation.y=0;clearInput();movingPlatforms.forEach(p=>{p.platform.x=p.origin;p.mesh.position.x=p.origin});camera.position.set(0,5.3,12);camera.lookAt(0,1,-1);dashUntil=0;dashReadyAt=0;dashFxTime=0;dashTrail.forEach(m=>m.visible=false);dashButton.disabled=false;dashButton.textContent='⚡ DASH';clearInput();player.position.set(0,0,3);checkpointZ=3;checkpointX=0;runTime=0;document.getElementById('medal').textContent='—';shields=0;speedUntil=0;secretCollected=false;secretGem.visible=true;secretHalo.visible=true;document.getElementById('secrets').textContent='0';document.getElementById('shield').textContent='0';document.getElementById('boost').textContent='—';surpriseCrates.forEach(c=>{c.collected=false;c.group.visible=true});coyote=0;jumpBuffer=0;landedPlatform=null;platforms.forEach(p=>{p.collapseAt=0;p.mesh.visible=true});document.getElementById('timer').textContent='0.0';checkpoints.forEach(c=>{c.passed=false;c.flag.material.color.set('#5cf3b8')});document.getElementById('checkpointLabel').textContent='🏁 Checkpoint: Start';vy=0;onGround=true;score=0;lives=3;won=false;celebrationAt=0;invulnerable=0;stars.forEach(x=>x.mesh.visible=true);document.getElementById('score').textContent=0;document.getElementById('lives').textContent=3;msg.textContent='Ready — tap Start playing!';renderer.render(scene,camera)}document.getElementById('reset').onclick=reset;reset();
+-const modeSelect=document.getElementById('mode');const modeHelp=document.getElementById('modeHelp');let challengeMode=false;modeSelect.addEventListener('change',()=>{challengeMode=modeSelect.value==='challenge';reset();modeHelp.textContent=challengeMode?'Time Challenge: race for your best time.':'Practice: learn the route without a time target.'});let bestTime=null;try{const b=Number(localStorage.getItem('skyRushLavaBestV29RC8Review'));if(b>0&&Number.isFinite(b))bestTime=b}catch(e){}document.getElementById('best').textContent=bestTime===null?'—':bestTime.toFixed(1)+'s';let lastGroundPlatform=platforms[0];function respawn(reason){
++const modeSelect=document.getElementById('mode');const modeHelp=document.getElementById('modeHelp');let challengeMode=false;modeSelect.addEventListener('change',()=>{challengeMode=modeSelect.value==='challenge';reset();modeHelp.textContent=challengeMode?'Time Challenge: race for your best time.':'Practice: learn the route without a time target.'});let bestTime=null;try{const b=Number(localStorage.getItem('skyRushLavaBestV29RC9Review'));if(b>0&&Number.isFinite(b))bestTime=b}catch(e){}document.getElementById('best').textContent=bestTime===null?'—':bestTime.toFixed(1)+'s';let lastGroundPlatform=platforms[0];function respawn(reason){
+  if(won)return;
+  attemptSetbacks++;noteGuideSetback();
+  clearInput();cancelDash();
+@@ -291,6 +279,7 @@
+  while(accumulator+1e-9>=FIXED_DT&&steps<MAX_STEPS&&running){
+   simTime+=FIXED_DT;
+   updateSimulation(FIXED_DT,simTime);
++  touchStick.step();
+   accumulator=Math.max(0,accumulator-FIXED_DT);
+   steps++;
+  }
+@@ -319,7 +308,7 @@
+ fanDecor.forEach((f,i)=>f.rotation.z+=dt*(i%2?1.8:-2.1));boostRings.forEach(({ring,p},i)=>{ring.position.x=p.x;ring.scale.setScalar(1+.08*Math.sin(time*4+i))});lavaTexture.offset.y-=dt*.045;lavaTexture.offset.x+=dt*.018;finishHalo.rotation.z-=dt*.55;edgeLights.forEach(({light,p},i)=>{light.position.x=p.x;light.material.opacity=.35+.25*Math.sin(time*2+i)});particles.forEach(({m,speed,phase})=>{m.position.y+=dt*speed;if(m.position.y>2.2)m.position.y=-2.1;m.rotation.y+=dt*(1+phase*.1)});trophyParticles.forEach(({mesh,phase})=>{const age=time-celebrationAt;mesh.visible=won&&celebrationAt>0&&age<3;if(mesh.visible){mesh.position.set(finish.x+Math.sin(phase)*age*1.4,1.8+Math.cos(phase*2)*age*.6,finish.z+Math.cos(phase)*age*1.4);mesh.rotation.y+=dt*4}});portal.rotation.z+=dt*.25;arrows.forEach((a,i)=>a.position.y=2.8+Math.sin(time*2+i)*.2);
+ missingStars.hidden=!(score<5&&onGround&&Math.abs(player.position.z-finish.z)<1.1&&Math.abs(player.position.x-finish.x)<1.5&&!won);
+ if(!missingStars.hidden)missingStars.textContent='Find '+(5-score)+' more star'+(5-score===1?'':'s')+' — you can still move back!';
+-if(score<5&&onGround&&Math.abs(player.position.z-finish.z)<1.1&&Math.abs(player.position.x-finish.x)<1.5&&!won){msg.textContent='⭐ Find '+(5-score)+' missing star'+(5-score===1?'':'s')+' before finishing!'}if(score===5&&onGround&&Math.abs(player.position.z-finish.z)<1.1&&Math.abs(player.position.x-finish.x)<1.5&&!won){won=true;celebrationAt=time;const medal=attemptAssisted?'GUIDED':!challengeMode?'PRACTICE':!runEligible?'RETRY RUN':runTime<=45?'GOLD':runTime<=75?'SILVER':'BRONZE';document.getElementById('medal').textContent=medal;if(challengeMode&&runEligible&&(bestTime===null||runTime<bestTime)){bestTime=runTime;try{localStorage.setItem('skyRushLavaBestV29RC8Review',String(runTime))}catch(e){}document.getElementById('best').textContent=runTime.toFixed(1)+'s';msg.textContent='🏆 '+medal+' · NEW BEST! '+runTime.toFixed(1)+'s'}else{msg.textContent=challengeMode&&!runEligible?'🎉 Retry run complete! Restart for a new best time.':challengeMode?'🏆 '+medal+' · '+runTime.toFixed(1)+'s — beat '+bestTime.toFixed(1)+'s!':'🎉 Practice complete! Try Time Challenge next.'}if(attemptAssisted)msg.textContent='Guided run complete! No best-time record is saved for this attempt.';showResult('complete');}
++if(score<5&&onGround&&Math.abs(player.position.z-finish.z)<1.1&&Math.abs(player.position.x-finish.x)<1.5&&!won){msg.textContent='⭐ Find '+(5-score)+' missing star'+(5-score===1?'':'s')+' before finishing!'}if(score===5&&onGround&&Math.abs(player.position.z-finish.z)<1.1&&Math.abs(player.position.x-finish.x)<1.5&&!won){won=true;celebrationAt=time;const medal=attemptAssisted?'GUIDED':!challengeMode?'PRACTICE':!runEligible?'RETRY RUN':runTime<=45?'GOLD':runTime<=75?'SILVER':'BRONZE';document.getElementById('medal').textContent=medal;if(challengeMode&&runEligible&&(bestTime===null||runTime<bestTime)){bestTime=runTime;try{localStorage.setItem('skyRushLavaBestV29RC9Review',String(runTime))}catch(e){}document.getElementById('best').textContent=runTime.toFixed(1)+'s';msg.textContent='🏆 '+medal+' · NEW BEST! '+runTime.toFixed(1)+'s'}else{msg.textContent=challengeMode&&!runEligible?'🎉 Retry run complete! Restart for a new best time.':challengeMode?'🏆 '+medal+' · '+runTime.toFixed(1)+'s — beat '+bestTime.toFixed(1)+'s!':'🎉 Practice complete! Try Time Challenge next.'}if(attemptAssisted)msg.textContent='Guided run complete! No best-time record is saved for this attempt.';showResult('complete');}
+ updateGuide();
+ const follow=new THREE.Vector3(player.position.x,player.position.y+5.2,player.position.z+8.6);camera.position.lerp(follow,Math.min(1,dt*7));camera.lookAt(player.position.x,player.position.y+1.1,player.position.z-4)}
+ camera.position.set(0,5.3,12);camera.lookAt(0,1,-1);function resize(){const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<h?70:62;camera.updateProjectionMatrix();if(!contextLost)renderer.render(scene,camera)}if(typeof ResizeObserver!=='undefined')new ResizeObserver(resize).observe(host);window.addEventListener('resize',resize);window.addEventListener('orientationchange',()=>setTimeout(resize,200));window.addEventListener('orientationchange',()=>clearInput());
+@@ -332,7 +321,7 @@
+  sessionPending=true;startRun.disabled=true;
+  const handshakeTimeout=setTimeout(()=>{sessionPending=false;startRun.disabled=contextLost;status.textContent='Session unavailable. Select your local file on this page.'},3000);
+  window.addEventListener('message',event=>{
+-  if(event.origin!==location.origin||event.source!==window.parent||event.data?.channel!=='sky-rc8')return;
++  if(event.origin!==location.origin||event.source!==window.parent||event.data?.channel!=='sky-rc9')return;
+   if(event.data.type==='restore-model'){
+    clearTimeout(handshakeTimeout);
+    if(event.data.file instanceof Blob)loadApprovedFile(event.data.file,false);
+--- review/v29-rc8/lava-v29-candidate.html
++++ review/v29-rc9/lava-v29-candidate.html
+@@ -1,8 +1,8 @@
+-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' blob: data:; font-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; media-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Sky Rush · Lava Rush · V29 RC8 Review</title><style>*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#121339,#243c7a);color:#fff;font-family:system-ui}header{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}a{color:#ffdf90}#game{height:65vh;height:65dvh;min-height:300px;position:relative;overflow:hidden;background:linear-gradient(#44c6ff,#b8e9ff)}#hud{position:absolute;top:12px;left:12px;z-index:3;max-width:42%;font-size:12px;line-height:1.5;background:#142d5cbb;padding:10px;border-radius:12px;font-weight:700}#message{position:absolute;top:12px;right:12px;background:#1b315cb8;padding:10px;border-radius:12px;z-index:3;max-width:55%}#controls{display:flex;gap:16px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;align-items:center;justify-content:space-between;padding:12px;touch-action:none}#pad{display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,52px);gap:5px}button{border:1px solid #8aa9e7;background:#334c8a;color:#fff;border-radius:12px;font-weight:800;font-size:19px;touch-action:none}#pad button:nth-child(1){grid-column:2}#pad button:nth-child(2){grid-column:1;grid-row:2}#pad button:nth-child(3){grid-column:2;grid-row:2}#pad button:nth-child(4){grid-column:3;grid-row:2}#jump{background:linear-gradient(140deg,#ff61c6,#8d4df4);padding:20px 30px;box-shadow:0 5px 0 #623ca8,0 0 20px #dd77fa66}#status{font-size:13px;padding:8px 16px;color:#d8e4ff}#file{max-width:210px}#top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 16px}#reset,#retryCheckpoint{font-size:14px;padding:10px}#retryCheckpoint{background:#287f7a}#progressRail{position:absolute;bottom:52px;left:12px;right:12px;height:10px;background:#172e60b8;border-radius:12px;overflow:hidden;z-index:3}#progressBar{height:100%;width:0;background:linear-gradient(90deg,#6cf9e8,#ffe777);transition:width .12s}#game canvas{display:block;width:100%;height:100%}#pad button,#jump{min-height:52px;min-width:52px;-webkit-tap-highlight-color:transparent}#status{white-space:normal}#levelTag{position:absolute;left:50%;transform:translateX(-50%);top:12px;z-index:3;background:#1b2869c9;border:1px solid #a6efff;border-radius:24px;padding:8px 16px;font-weight:900;letter-spacing:.06em}#message{box-shadow:0 5px 18px #17336b55}#hud{border:1px solid #b0eaff99}#checkpointLabel{position:absolute;bottom:12px;left:12px;z-index:3;background:#1e4068cc;padding:8px;border-radius:10px;font-size:13px}#game{touch-action:none}#pad button:active,#jump:active{filter:brightness(1.35)} @media(max-width:600px){header h2{font-size:18px}#game{height:63dvh;min-height:340px}#message{font-size:12px}#pad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px)}#jump{padding:16px}}@media (pointer:coarse){body{overscroll-behavior:none}header{padding:5px 10px}header h2{font-size:15px;margin:5px 0}#top{padding:5px 10px;gap:5px}#top>span{display:none}#top label{font-size:11px}#top input{max-width:130px;font-size:11px}#reset,#retryCheckpoint{padding:7px;font-size:12px}#game{height:calc(100dvh - 255px);min-height:230px}#controls{position:sticky;bottom:0;z-index:12;background:#111b41f5;padding:8px 12px 12px;gap:8px;justify-content:space-around}#pad{grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,54px);gap:6px}#pad button{font-size:24px}#jump{width:110px;min-height:104px;font-size:21px}#hud{top:4px;left:5px;max-width:70%;padding:5px;font-size:10px}#message{top:45px;right:5px;font-size:11px;max-width:65%;padding:5px}#levelTag{top:3px;right:5px;left:auto;transform:none;font-size:10px;padding:4px}#progressRail{bottom:38px}#checkpointLabel{bottom:8px;font-size:11px}#status{font-size:11px;padding:4px 8px}}@media(pointer:coarse) and (orientation:landscape){#game{height:calc(100dvh - 190px);min-height:170px}#controls{position:fixed;bottom:8px;left:0;right:0;background:transparent;pointer-events:none;justify-content:space-between}#controls button{pointer-events:auto;background-color:#233f80dd}#pad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,43px)}#jump{min-height:86px}#status{display:none}}@supports not (height:100dvh){@media(pointer:coarse){#game{height:55vh}}}#dashMeter{height:5px;background:#28366e;border-radius:5px;overflow:hidden;margin-top:5px}#dashFill{height:100%;background:#64fff1;width:100%;transition:width .08s}#actionButtons{display:flex;gap:9px;align-items:center}#dash{padding:18px 13px;background:linear-gradient(135deg,#1ba9e4,#6b6df7);box-shadow:0 4px 0 #255aa0}#dash:disabled{opacity:.55;filter:grayscale(.6)}@media(pointer:coarse){#actionButtons{flex-direction:column-reverse;gap:8px}#dash{min-width:105px;min-height:55px;font-size:15px}#jump{min-height:75px!important}}@media(pointer:coarse) and (orientation:landscape){#actionButtons{flex-direction:column-reverse}#dash{min-height:44px}#jump{min-height:65px!important}}#modeControl{font-size:13px;font-weight:800}#mode{background:#edf7ff;color:#1c2b55;padding:8px;border:0;border-radius:10px;font:inherit}#modeHelp{font-size:12px;color:#c6f5ff} @media(pointer:coarse){#modeControl{font-size:11px}#mode{padding:5px;max-width:125px}}</style><link rel="stylesheet" href="../../assets/sky-rush-v28.css"><link rel="stylesheet" href="./controls-ipad-rc3.css"><link rel="stylesheet" href="./result-flow-rc4.css"><link rel="stylesheet" href="./goals-rc8.css"><link rel="stylesheet" href="./guide-rc8.css"><link rel="stylesheet" href="./overlay-controls-rc8.css"></head><body><div id="game">
++<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' blob: data:; font-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; media-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Sky Rush · Lava Rush · V29 RC9 Review</title><style>*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#121339,#243c7a);color:#fff;font-family:system-ui}header{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}a{color:#ffdf90}#game{height:65vh;height:65dvh;min-height:300px;position:relative;overflow:hidden;background:linear-gradient(#44c6ff,#b8e9ff)}#hud{position:absolute;top:12px;left:12px;z-index:3;max-width:42%;font-size:12px;line-height:1.5;background:#142d5cbb;padding:10px;border-radius:12px;font-weight:700}#message{position:absolute;top:12px;right:12px;background:#1b315cb8;padding:10px;border-radius:12px;z-index:3;max-width:55%}#controls{display:flex;gap:16px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;align-items:center;justify-content:space-between;padding:12px;touch-action:none}#pad{display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,52px);gap:5px}button{border:1px solid #8aa9e7;background:#334c8a;color:#fff;border-radius:12px;font-weight:800;font-size:19px;touch-action:none}#pad button:nth-child(1){grid-column:2}#pad button:nth-child(2){grid-column:1;grid-row:2}#pad button:nth-child(3){grid-column:2;grid-row:2}#pad button:nth-child(4){grid-column:3;grid-row:2}#jump{background:linear-gradient(140deg,#ff61c6,#8d4df4);padding:20px 30px;box-shadow:0 5px 0 #623ca8,0 0 20px #dd77fa66}#status{font-size:13px;padding:8px 16px;color:#d8e4ff}#file{max-width:210px}#top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 16px}#reset,#retryCheckpoint{font-size:14px;padding:10px}#retryCheckpoint{background:#287f7a}#progressRail{position:absolute;bottom:52px;left:12px;right:12px;height:10px;background:#172e60b8;border-radius:12px;overflow:hidden;z-index:3}#progressBar{height:100%;width:0;background:linear-gradient(90deg,#6cf9e8,#ffe777);transition:width .12s}#game canvas{display:block;width:100%;height:100%}#pad button,#jump{min-height:52px;min-width:52px;-webkit-tap-highlight-color:transparent}#status{white-space:normal}#levelTag{position:absolute;left:50%;transform:translateX(-50%);top:12px;z-index:3;background:#1b2869c9;border:1px solid #a6efff;border-radius:24px;padding:8px 16px;font-weight:900;letter-spacing:.06em}#message{box-shadow:0 5px 18px #17336b55}#hud{border:1px solid #b0eaff99}#checkpointLabel{position:absolute;bottom:12px;left:12px;z-index:3;background:#1e4068cc;padding:8px;border-radius:10px;font-size:13px}#game{touch-action:none}#pad button:active,#jump:active{filter:brightness(1.35)} @media(max-width:600px){header h2{font-size:18px}#game{height:63dvh;min-height:340px}#message{font-size:12px}#pad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px)}#jump{padding:16px}}@media (pointer:coarse){body{overscroll-behavior:none}header{padding:5px 10px}header h2{font-size:15px;margin:5px 0}#top{padding:5px 10px;gap:5px}#top>span{display:none}#top label{font-size:11px}#top input{max-width:130px;font-size:11px}#reset,#retryCheckpoint{padding:7px;font-size:12px}#game{height:calc(100dvh - 255px);min-height:230px}#controls{position:sticky;bottom:0;z-index:12;background:#111b41f5;padding:8px 12px 12px;gap:8px;justify-content:space-around}#pad{grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,54px);gap:6px}#pad button{font-size:24px}#jump{width:110px;min-height:104px;font-size:21px}#hud{top:4px;left:5px;max-width:70%;padding:5px;font-size:10px}#message{top:45px;right:5px;font-size:11px;max-width:65%;padding:5px}#levelTag{top:3px;right:5px;left:auto;transform:none;font-size:10px;padding:4px}#progressRail{bottom:38px}#checkpointLabel{bottom:8px;font-size:11px}#status{font-size:11px;padding:4px 8px}}@media(pointer:coarse) and (orientation:landscape){#game{height:calc(100dvh - 190px);min-height:170px}#controls{position:fixed;bottom:8px;left:0;right:0;background:transparent;pointer-events:none;justify-content:space-between}#controls button{pointer-events:auto;background-color:#233f80dd}#pad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,43px)}#jump{min-height:86px}#status{display:none}}@supports not (height:100dvh){@media(pointer:coarse){#game{height:55vh}}}#dashMeter{height:5px;background:#28366e;border-radius:5px;overflow:hidden;margin-top:5px}#dashFill{height:100%;background:#64fff1;width:100%;transition:width .08s}#actionButtons{display:flex;gap:9px;align-items:center}#dash{padding:18px 13px;background:linear-gradient(135deg,#1ba9e4,#6b6df7);box-shadow:0 4px 0 #255aa0}#dash:disabled{opacity:.55;filter:grayscale(.6)}@media(pointer:coarse){#actionButtons{flex-direction:column-reverse;gap:8px}#dash{min-width:105px;min-height:55px;font-size:15px}#jump{min-height:75px!important}}@media(pointer:coarse) and (orientation:landscape){#actionButtons{flex-direction:column-reverse}#dash{min-height:44px}#jump{min-height:65px!important}}#modeControl{font-size:13px;font-weight:800}#mode{background:#edf7ff;color:#1c2b55;padding:8px;border:0;border-radius:10px;font:inherit}#modeHelp{font-size:12px;color:#c6f5ff} @media(pointer:coarse){#modeControl{font-size:11px}#mode{padding:5px;max-width:125px}}</style><link rel="stylesheet" href="../../assets/sky-rush-v28.css"><link rel="stylesheet" href="./controls-ipad-rc3.css"><link rel="stylesheet" href="./result-flow-rc4.css"><link rel="stylesheet" href="./goals-rc9.css"><link rel="stylesheet" href="./guide-rc9.css"><link rel="stylesheet" href="./overlay-controls-rc9.css"></head><body><div id="game">
+ <div id="resultOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="resultTitle" aria-describedby="resultSummary">
+ <section class="resultCard"><div id="resultSymbol" aria-hidden="true">★</div><h2 id="resultTitle"></h2><p id="resultSummary"></p><p id="resultGoal"></p><p id="resultAchievements" class="resultAchievements" role="status"></p><p id="resultRecord"></p>
+ <div class="resultActions"><button id="resultNext" type="button">Next: Storm Circuit →</button><button id="resultReplay" type="button">Play again</button><button id="resultRetry" type="button">Retry checkpoint</button><button id="resultHub" type="button">Choose stage</button></div>
+ <p id="resultModelNote">Using the session hub keeps your character in this tab between stages. End session or reload the hub to clear it. Direct stage links do not retain it.</p></section></div>
+ <div id="missingStars" hidden role="status"></div>
+ <div id="bootError" hidden role="alert"><h3>Let's get the game running</h3><p id="bootErrorText"></p><button id="bootRetry" type="button">Reload game</button></div>
+-<div id="readyOverlay"><section><header><h2>Sky Rush · Lava Rush V29 RC8</h2><a href="./index.html">← Review hub</a></header><h3>Lava Rush · V29 RC8</h3><p>Collect 5 stars and reach the glowing finish.</p><p>Drag the movement circle toward an arrow. Release to stop. Tap JUMP over gaps; use DASH for a quick burst.</p><p class="keyboardHelp">Keyboard: arrows / WASD · Space to jump · Shift / E to dash.</p><p class="avatarNote">Choose your original V4.1 girl below, or try the course with the marker.</p><div id="top"><label style="font-weight:700">Approved girl V4.1 (private): <input id="approvedFile" type="file" accept=".glb,model/gltf-binary"></label><label id="modeControl">Mode <select id="mode"><option value="practice">Practice</option><option value="challenge">Time Challenge</option></select></label><button id="reset" type="button">↻ Restart</button><button id="retryCheckpoint" type="button">🏁 Retry checkpoint</button><span id="modeHelp">Practice: learn the route without a time target.</span></div><p id="goalReady" class="goalNote"></p><p id="guideSuggestion" hidden>Several setbacks? You can turn on the optional path guide below.</p><label class="guideChoice" for="guideToggle"><input id="guideToggle" type="checkbox">Show next platform</label><p id="guideStatus" role="status">Optional guide. You still jump and avoid hazards. Guided attempts earn Star explorer, not Clean run, Time finisher or best times.</p><div id="status" role="status">Loading the 3D engine… Your V4.1 file stays on your device.</div><button id="startRun" type="button" disabled>Loading game…</button></section></div><div id="levelTag">🌋 LAVA RUSH · STAGE 01</div><div id="hud">⭐ <span id="score">0</span>/5 · ❤️ <span id="lives">3</span> · ⏱ <span id="timer">0.0</span>s · 💎 <span id="secrets">0</span>/1 · 🛡️ <span id="shield">0</span> · ⚡ <span id="boost">—</span> · 🎖️ <span id="medal">—</span> · 🏆 <span id="best">—</span></div><div id="message">Jump over lava, collect stars, reach the neon finish!</div><div id="checkpointLabel">🏁 Checkpoint: Start</div><div id="progressRail"><div id="progressBar"></div></div><div id="controls" aria-label="Game controls"><div id="touchStick" aria-label="Movement circle. Drag toward an arrow to move; release to stop."><span class="stickArrow up" aria-hidden="true">▲</span><span class="stickArrow left" aria-hidden="true">◀</span><span class="stickArrow down" aria-hidden="true">▼</span><span class="stickArrow right" aria-hidden="true">▶</span><span data-stick-thumb aria-hidden="true"></span></div><div id="pad"><button type="button" aria-label="Move forward" data-dir="forward">▲</button><button type="button" aria-label="Move left" data-dir="left">◀</button><button type="button" aria-label="Move back" data-dir="back">▼</button><button type="button" aria-label="Move right" data-dir="right">▶</button></div><div id="actionButtons"><div class="dashControl"><button id="dash" type="button">⚡ DASH</button><div id="dashMeter"><div id="dashFill"></div></div></div><button id="jump" type="button" aria-label="Jump"><span class="jumpArrow" aria-hidden="true">↑</span><span class="jumpLabel">JUMP</span></button></div></div><button id="pause" type="button" disabled aria-label="Pause game">Ⅱ Pause</button></div><script src="../../assets/sky-rush-boot-v28.js"></script><script type="module" src="./lava-rc8.js"></script></body></html>+<div id="readyOverlay"><section><header><h2>Sky Rush · Lava Rush V29 RC9</h2><a href="./index.html">← Review hub</a></header><h3>Lava Rush · V29 RC9</h3><p>Collect 5 stars and reach the glowing finish.</p><p>Hold an arrow to move, or drag the centre. Release to stop. Tap JUMP over gaps; use DASH for a quick burst.</p><p class="keyboardHelp">Keyboard: arrows / WASD · Space to jump · Shift / E to dash.</p><p class="avatarNote">Choose your original V4.1 girl below, or try the course with the marker.</p><div id="top"><label style="font-weight:700">Approved girl V4.1 (private): <input id="approvedFile" type="file" accept=".glb,model/gltf-binary"></label><label id="modeControl">Mode <select id="mode"><option value="practice">Practice</option><option value="challenge">Time Challenge</option></select></label><button id="reset" type="button">↻ Restart</button><button id="retryCheckpoint" type="button">🏁 Retry checkpoint</button><span id="modeHelp">Practice: learn the route without a time target.</span></div><p id="goalReady" class="goalNote"></p><p id="guideSuggestion" hidden>Several setbacks? You can turn on the optional path guide below.</p><label class="guideChoice" for="guideToggle"><input id="guideToggle" type="checkbox">Show next platform</label><p id="guideStatus" role="status">Optional guide. You still jump and avoid hazards. Guided attempts earn Star explorer, not Clean run, Time finisher or best times.</p><div id="status" role="status">Loading the 3D engine… Your V4.1 file stays on your device.</div><button id="startRun" type="button" disabled>Loading game…</button></section></div><div id="levelTag">🌋 LAVA RUSH · STAGE 01</div><div id="hud">⭐ <span id="score">0</span>/5 · ❤️ <span id="lives">3</span> · ⏱ <span id="timer">0.0</span>s · 💎 <span id="secrets">0</span>/1 · 🛡️ <span id="shield">0</span> · ⚡ <span id="boost">—</span> · 🎖️ <span id="medal">—</span> · 🏆 <span id="best">—</span></div><div id="message">Jump over lava, collect stars, reach the neon finish!</div><div id="checkpointLabel">🏁 Checkpoint: Start</div><div id="progressRail"><div id="progressBar"></div></div><div id="controls" aria-label="Game controls"><div id="touchStick" aria-label="Movement controls. Hold an arrow to move, or drag the centre. Release to stop."><button class="stickArrow up" type="button" data-dir="forward" aria-label="Move forward">▲</button><button class="stickArrow left" type="button" data-dir="left" aria-label="Move left">◀</button><button class="stickArrow down" type="button" data-dir="back" aria-label="Move back">▼</button><button class="stickArrow right" type="button" data-dir="right" aria-label="Move right">▶</button><span data-stick-thumb aria-hidden="true"></span></div><div id="actionButtons"><div class="dashControl"><button id="dash" type="button">⚡ DASH</button><div id="dashMeter"><div id="dashFill"></div></div></div><button id="jump" type="button" aria-label="Jump"><span class="jumpArrow" aria-hidden="true">↑</span><span class="jumpLabel">JUMP</span></button></div></div><button id="pause" type="button" disabled aria-label="Pause game">Ⅱ Pause</button></div><script src="../../assets/sky-rush-boot-v28.js"></script><script type="module" src="./lava-rc9.js"></script></body></html>--- review/v29-rc8/overlay-controls-rc8.css
++++ review/v29-rc9/overlay-controls-rc9.css
+@@ -1,16 +1,18 @@
+-/* RC8: controls sit inside the rendered game view. No course or physics changes. */
+-:root{--stick-size:152px;--jump-size:96px;--edge:20px;--control-bottom:max(26px,calc(env(safe-area-inset-bottom) + 12px))}
++/* RC9: controls sit inside the rendered game view. No course or physics changes. */
++:root{--stick-size:180px;--jump-size:96px;--edge:20px;--control-bottom:max(26px,calc(env(safe-area-inset-bottom) + 12px))}
+ html,body{width:100%;height:100%;min-height:0;margin:0;padding:0;overflow:hidden;overscroll-behavior:none}
+ body{display:block;height:100vh;height:100dvh;touch-action:auto}
+ #game{position:relative;display:block;width:100%;height:100%;min-height:0;overflow:hidden;touch-action:auto}
+ #game canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+ #controls{position:absolute;inset:0;display:block;width:auto;height:auto;padding:0;min-width:0;background:none;pointer-events:none;z-index:12;touch-action:none}
+-#pad{display:none}
+ #touchStick{position:absolute;left:max(var(--edge),env(safe-area-inset-left));bottom:var(--control-bottom);width:var(--stick-size);height:var(--stick-size);border:2px solid #ffffff70;border-radius:50%;background:#14243a40;box-shadow:inset 0 0 0 7px #11203a25,0 2px 14px #10223b24;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+ #touchStick.is-active{border-color:#c4fff4c9;background:#14243a65;cursor:grabbing}
+ #touchStick [data-stick-thumb]{position:absolute;left:50%;top:50%;width:38%;height:38%;margin:-19% 0 0 -19%;border:2px solid #ffffffa6;border-radius:50%;background:#e4f6ff55;box-shadow:0 2px 10px #0716294d;transform:translate(var(--stick-x,0px),var(--stick-y,0px));pointer-events:none}
+-.stickArrow{position:absolute;color:#ffffffe0;font-size:18px;line-height:1;text-shadow:0 1px 3px #0c203c;pointer-events:none}
+-.stickArrow.up{top:9px;left:50%;transform:translateX(-50%)}.stickArrow.down{bottom:9px;left:50%;transform:translateX(-50%)}.stickArrow.left{left:9px;top:50%;transform:translateY(-50%)}.stickArrow.right{right:9px;top:50%;transform:translateY(-50%)}
++#touchStick .stickArrow{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;width:33.333%;height:33.333%;min-width:44px;min-height:44px;margin:0;padding:0;border:1px solid #ffffff91;border-radius:50%;background:#17375db5;color:#fff;font-size:25px;line-height:1;text-shadow:0 1px 3px #0c203c;box-shadow:none;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
++#touchStick .stickArrow.up{top:0;left:50%;transform:translateX(-50%)}#touchStick .stickArrow.down{bottom:0;left:50%;transform:translateX(-50%)}#touchStick .stickArrow.left{left:0;top:50%;transform:translateY(-50%)}#touchStick .stickArrow.right{right:0;top:50%;transform:translateY(-50%)}
++#touchStick .stickArrow.is-held{background:#63d6d4df;border-color:#fff;color:#072d42;box-shadow:0 0 0 3px #d2fff4b3}
++#touchStick .stickArrow:focus-visible{outline:3px solid #ffef8c;outline-offset:2px}
++#touchStick .stickArrow:disabled{opacity:.55}
+ #actionButtons{position:absolute;right:max(var(--edge),env(safe-area-inset-right));bottom:var(--control-bottom);display:flex;flex-direction:column;align-items:center;gap:14px;width:var(--jump-size);flex:none;pointer-events:none}
+ #actionButtons button{pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+ #jump{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:var(--jump-size);height:var(--jump-size);min-width:var(--jump-size);min-height:var(--jump-size)!important;padding:0;border:2px solid #ffffffa6;border-radius:50%;background:#14243a65;box-shadow:inset 0 0 0 6px #d8efff17,0 3px 16px #10223b33;color:white}
+@@ -43,9 +45,9 @@
+ #resultOverlay{padding-top:max(68px,calc(env(safe-area-inset-top) + 60px));touch-action:pan-y}#resultOverlay .resultCard{max-height:calc(100dvh - 96px);touch-action:pan-y}
+ body:has(#readyOverlay:not([hidden])) #controls,body:has(#resultOverlay:not([hidden])) #controls{visibility:hidden;pointer-events:none}
+ body:has(#readyOverlay:not([hidden])) #pause,body:has(#resultOverlay:not([hidden])) #pause{visibility:hidden}
+-@media(min-width:700px) and (min-height:500px){:root{--stick-size:200px;--jump-size:128px;--edge:28px;--control-bottom:max(32px,calc(env(safe-area-inset-bottom) + 18px))}.stickArrow{font-size:23px}.jumpArrow{font-size:66px}.jumpLabel{font-size:15px}.dashControl,#dash{width:104px;min-width:104px}#dash{min-height:52px;height:52px;font-size:16px}#hud{font-size:13px}#levelTag{font-size:12px}#message{font-size:14px}}
++@media(min-width:700px) and (min-height:500px){:root{--stick-size:240px;--jump-size:128px;--edge:28px;--control-bottom:max(32px,calc(env(safe-area-inset-bottom) + 18px))}#touchStick .stickArrow{font-size:33px}.jumpArrow{font-size:66px}.jumpLabel{font-size:15px}.dashControl,#dash{width:104px;min-width:104px}#dash{min-height:52px;height:52px;font-size:16px}#hud{font-size:13px}#levelTag{font-size:12px}#message{font-size:14px}}
+ @media(orientation:landscape){#checkpointLabel{bottom:calc(var(--control-bottom) + 5px);max-width:calc(100% - var(--stick-size) - var(--jump-size) - 90px)}#readyOverlay .keyboardHelp{display:block}}
+-@media(max-height:500px){:root{--stick-size:132px;--jump-size:84px;--edge:20px;--control-bottom:max(20px,calc(env(safe-area-inset-bottom) + 8px))}#actionButtons{gap:10px}.jumpArrow{font-size:43px}.jumpLabel{font-size:11px}#dash{height:44px;min-height:44px}#readyOverlay section{padding:16px;gap:8px}#readyOverlay h3{font-size:20px}#message{top:132px;font-size:11px}#hud{top:94px;font-size:10px}#levelTag{top:62px;font-size:10px}#missingStars{top:170px;font-size:12px}}
+-@media(max-width:360px){:root{--stick-size:136px;--jump-size:88px;--edge:14px}#hud{font-size:10px}#readyOverlay{padding-left:10px;padding-right:10px}#readyOverlay section{padding:14px}}
++@media(max-height:500px){:root{--stick-size:156px;--jump-size:84px;--edge:20px;--control-bottom:max(20px,calc(env(safe-area-inset-bottom) + 8px))}#actionButtons{gap:10px}.jumpArrow{font-size:43px}.jumpLabel{font-size:11px}#dash{height:44px;min-height:44px}#readyOverlay section{padding:16px;gap:8px}#readyOverlay h3{font-size:20px}#message{top:132px;font-size:11px}#hud{top:94px;font-size:10px}#levelTag{top:62px;font-size:10px}#missingStars{top:170px;font-size:12px}}
++@media(max-width:360px){:root{--stick-size:164px;--jump-size:88px;--edge:14px}#hud{font-size:10px}#readyOverlay{padding-left:10px;padding-right:10px}#readyOverlay section{padding:14px}}
+ @media(pointer:coarse){#readyOverlay .keyboardHelp{display:none}}
+ @media(prefers-reduced-motion:reduce){#jump:active{transform:none}}
+--- review/v29-rc8/progress.js
++++ review/v29-rc9/progress.js
+@@ -1,5 +1,5 @@
+ // Local-only, bounded progress. No identifiers, dates, network calls or currency.
+-export const PROGRESS_KEY='skyRushProgressV29RC8Review';
++export const PROGRESS_KEY='skyRushProgressV29RC9Review';
+ export const BADGES=Object.freeze({explorer:'Star explorer',clean:'Clean run',time:'Time finisher'});
+ export const GOALS=Object.freeze({explorer:'Collect all five stars and finish.',clean:'Finish without a fall, obstacle hit or checkpoint retry.'});
+ export function emptyProgress(){return {version:1,lava:{explorer:false,clean:false,time:false},storm:{explorer:false,clean:false,time:false}}}
+--- review/v29-rc8/session.js
++++ review/v29-rc9/session.js
+@@ -32,9 +32,9 @@
+  }
+  document.querySelectorAll('[data-stage]').forEach(button=>button.addEventListener('click',()=>openStage(button.dataset.stage,mode.value)));
+  window.addEventListener('message',event=>{
+-  if(event.origin!==location.origin||!frame||event.source!==frame.contentWindow||event.data?.channel!=='sky-rc8')return;
++  if(event.origin!==location.origin||!frame||event.source!==frame.contentWindow||event.data?.channel!=='sky-rc9')return;
+   const data=event.data;
+-  if(data.type==='ready'){frame.contentWindow.postMessage({channel:'sky-rc8',type:'restore-model',file:selectedFile},location.origin);status.textContent=selectedFile?'Character ready for this session':'Single-player · No chat · No purchases';}
++  if(data.type==='ready'){frame.contentWindow.postMessage({channel:'sky-rc9',type:'restore-model',file:selectedFile},location.origin);status.textContent=selectedFile?'Character ready for this session':'Single-player · No chat · No purchases';}
+   if(data.type==='remember-model'&&data.file instanceof Blob&&data.file.size>0&&data.file.size<=20*1024*1024){selectedFile=data.file;status.textContent='Character kept locally for this tab';}
+   if(data.type==='progress-updated')renderProgress();
+   if(data.type==='navigate'){
+@@ -47,11 +47,11 @@
+  end.addEventListener('click',clearSession);
+  window.addEventListener('pagehide',()=>{selectedFile=null;if(frame){frame.remove();frame=null}});
+  window.addEventListener('pageshow',event=>{if(event.persisted)showHub()});
+- document.getElementById('parentInfo').addEventListener('click',()=>{if(frame)frame.contentWindow.postMessage({channel:'sky-rc8',type:'pause'},location.origin);privacy.showModal()});
++ document.getElementById('parentInfo').addEventListener('click',()=>{if(frame)frame.contentWindow.postMessage({channel:'sky-rc9',type:'pause'},location.origin);privacy.showModal()});
+  document.getElementById('closePrivacy').addEventListener('click',()=>privacy.close());
+  document.getElementById('clearRecords').addEventListener('click',()=>{
+   if(!confirm('Delete this version’s progress and best times on this device? Earlier versions will not be changed.'))return;
+-  try{for(const key of ['skyRushLavaBestV29RC8Review','skyRushStormBestV29RC8Review',PROGRESS_KEY])localStorage.removeItem(key);document.getElementById('privacyStatus').textContent='RC8 progress and best times deleted. Earlier versions are unchanged.';clearSession();}
++  try{for(const key of ['skyRushLavaBestV29RC9Review','skyRushStormBestV29RC9Review',PROGRESS_KEY])localStorage.removeItem(key);document.getElementById('privacyStatus').textContent='RC9 progress and best times deleted. Earlier versions are unchanged.';clearSession();}
+   catch{document.getElementById('privacyStatus').textContent='Browser storage is unavailable.';}
+  });
+ })();--- review/v29-rc8/storm-rc8.js
++++ review/v29-rc9/storm-rc9.js
+@@ -44,7 +44,7 @@
+ const markerRing=new THREE.Mesh(new THREE.TorusGeometry(.55,.06,8,28),new THREE.MeshBasicMaterial({color:'#fff4a1'}));markerRing.rotation.x=-Math.PI/2;markerRing.position.y=.1;player.add(markerRing);
+ let mixer=null,clipMap={},approvedModel=null;
+ let modelLoadSequence=0,sessionPending=false;
+-function sessionSend(message){if(window.parent!==window)window.parent.postMessage({channel:'sky-rc8',...message},location.origin)}
++function sessionSend(message){if(window.parent!==window)window.parent.postMessage({channel:'sky-rc9',...message},location.origin)}
+ function disposeModel(model){if(!model)return;model.traverse(node=>{node.geometry?.dispose();for(const material of (Array.isArray(node.material)?node.material:[node.material]))if(material){for(const value of Object.values(material))if(value?.isTexture)value.dispose();material.dispose();}})}
+ async function loadApprovedFile(file,share=true){
+  if(!(file instanceof Blob)||file.size>20*1024*1024){status.textContent='Use the original self-contained GLB, up to 20 MB.';return}
+@@ -73,29 +73,17 @@
+ document.getElementById('approvedFile').addEventListener('change',e=>{const file=e.target.files?.[0];if(file)loadApprovedFile(file)});
+ 
+ 
+-const keys=new Set(), keyboardDirs=new Set(), pointerDirs=new Map();
++const keys=new Set(), keyboardDirs=new Set();
+ const stickDirs=new Set();let touchStick=null;
+ let lastClip='',currentAction=null;
+ function playMotion(name){if(!mixer)return;const candidates=name==='walk'?['run','walk-casual','walk']:name==='idle'?['idle']:['jump'];const key=candidates.find(k=>clipMap[k]);if(!key||key===lastClip)return;const action=mixer.clipAction(clipMap[key]);action.reset().fadeIn(.12).play();if(currentAction&&currentAction!==action)currentAction.fadeOut(.12);currentAction=action;lastClip=key;}
+-function syncDirection(dir){if(keyboardDirs.has(dir)||stickDirs.has(dir)||[...pointerDirs.values()].includes(dir))keys.add(dir);else keys.delete(dir)}
+-function clearInput(){touchStick?.reset();keys.clear();keyboardDirs.clear();pointerDirs.clear();stickDirs.clear()}
+-function bind(btn){
+- const dir=btn.dataset.dir;
+- if(window.PointerEvent){
+-  btn.addEventListener('pointerdown',e=>{if(e.cancelable)e.preventDefault();if(!running)return;pointerDirs.set(e.pointerId,dir);syncDirection(dir);try{btn.setPointerCapture(e.pointerId)}catch(_){}});
+-  const release=e=>{pointerDirs.delete(e.pointerId);syncDirection(dir)};
+-  ['pointerup','pointercancel','lostpointercapture'].forEach(name=>btn.addEventListener(name,release));
+- }else{
+-  btn.addEventListener('touchstart',e=>{e.preventDefault();if(!running)return;for(const t of e.changedTouches)pointerDirs.set(t.identifier,dir);syncDirection(dir)},{passive:false});
+-  const release=e=>{if(e.cancelable)e.preventDefault();for(const t of e.changedTouches)pointerDirs.delete(t.identifier);syncDirection(dir)};
+-  btn.addEventListener('touchend',release,{passive:false});btn.addEventListener('touchcancel',release,{passive:false});
+- }
+-}
+-document.querySelectorAll('[data-dir]').forEach(bind);
++function syncDirection(dir){if(keyboardDirs.has(dir)||stickDirs.has(dir))keys.add(dir);else keys.delete(dir)}
++function clearInput(){touchStick?.reset();keys.clear();keyboardDirs.clear();stickDirs.clear()}
+ const directionCodes={ArrowUp:'forward',KeyW:'forward',ArrowDown:'back',KeyS:'back',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right'};
+ function isFormTarget(target){return target instanceof Element&&!!target.closest('input,select,textarea,[contenteditable="true"]')}
+ addEventListener('keydown',e=>{
+  if(isFormTarget(e.target))return;
++ if(e.target instanceof Element&&e.target.closest('#touchStick button')&&['Space','Enter'].includes(e.code))return;
+  if(e.code==='Escape'){e.preventDefault();if(running)pauseGame();return}
+  if(!running)return;
+  const dir=directionCodes[e.code];
+@@ -120,13 +108,13 @@
+ const FIXED_DT=1/60,MAX_FRAME=.75,MAX_STEPS=45;
+ let accumulator=0;
+ const readyOverlay=document.getElementById('readyOverlay'),startRun=document.getElementById('startRun'),pauseButton=document.getElementById('pause');
+-// RC8 adds a separate input source; the existing movement and physics remain unchanged.
++// RC9 reads held arrows and consumes a short tap once per fixed simulation step.
+ touchStick=bindTouchStick(document.getElementById('touchStick'),{
+  canMove:()=>running&&!won&&!contextLost,
+  onChange:directions=>{stickDirs.clear();for(const dir of directions)stickDirs.add(dir);for(const dir of ['forward','back','left','right'])syncDirection(dir)}
+ });
+ 
+-// RC8: terminal outcomes are distinct from Pause; existing physics and character loader are retained.
++// RC9: terminal outcomes are distinct from Pause; existing physics and character loader are retained.
+ const resultOverlay=document.getElementById('resultOverlay');
+ // Keep full-screen dialogs above the isolated canvas and touch controls.
+ document.body.append(resultOverlay);document.body.append(document.getElementById('bootError'));
+@@ -177,7 +165,7 @@
+ function hideResult(){
+  if(resultOverlay.contains(document.activeElement))document.activeElement.blur();
+  resultOverlay.hidden=true;missingStars.hidden=true;resultNavigating=false;
+- document.querySelectorAll('#pad button,#jump').forEach(b=>b.disabled=false);
++ document.querySelectorAll('#touchStick button,#jump').forEach(b=>b.disabled=false);
+ }
+ function startGame(){
+  if(contextLost||won||sessionPending)return;
+@@ -190,7 +178,7 @@
+  if(!resultOverlay.hidden)return;
+  running=false;guideGroup.visible=false;clearInput();cancelDash();jumpBuffer=0;coyote=0;lastFrame=null;accumulator=0;
+  readyOverlay.hidden=true;missingStars.hidden=true;pauseButton.disabled=true;
+- document.querySelectorAll('#pad button,#jump,#dash').forEach(b=>b.disabled=true);
++ document.querySelectorAll('#touchStick button,#jump,#dash').forEach(b=>b.disabled=true);
+  const success=kind==='complete';
+  const goalLine=document.getElementById('resultGoal'),badgeLine=document.getElementById('resultAchievements');
+  badgeLine.textContent='';goalLine.textContent='Your earned badges stay yours. Try again when you are ready.';
+@@ -265,7 +253,7 @@
+ }
+ document.getElementById('retryCheckpoint').onclick=retryCheckpoint;
+ function reset(){resetGuideAttempt();attemptSetbacks=0;attemptRetries=0;hideResult();accumulator=0;running=false;hasStarted=false;runEligible=true;simTime=0;lastFrame=null;readyOverlay.hidden=false;startRun.textContent='Start playing';pauseButton.disabled=true;player.rotation.y=0;clearInput();movingPlatforms.forEach(p=>{p.platform.x=p.origin;p.mesh.position.x=p.origin});camera.position.set(0,5.3,12);camera.lookAt(0,1,-1);dashUntil=0;dashReadyAt=0;dashFxTime=0;dashTrail.forEach(m=>m.visible=false);dashButton.disabled=false;dashButton.textContent='⚡ DASH';clearInput();player.position.set(0,0,3);checkpointZ=3;checkpointX=0;runTime=0;document.getElementById('medal').textContent='—';shields=0;speedUntil=0;secretCollected=false;secretGem.visible=true;secretHalo.visible=true;document.getElementById('secrets').textContent='0';document.getElementById('shield').textContent='0';document.getElementById('boost').textContent='—';surpriseCrates.forEach(c=>{c.collected=false;c.group.visible=true});coyote=0;jumpBuffer=0;landedPlatform=null;platforms.forEach(p=>{p.collapseAt=0;p.mesh.visible=true});document.getElementById('timer').textContent='0.0';checkpoints.forEach(c=>{c.passed=false;c.flag.material.color.set('#5cf3b8')});document.getElementById('checkpointLabel').textContent='🏁 Checkpoint: Start';vy=0;onGround=true;score=0;lives=3;won=false;celebrationAt=0;invulnerable=0;stars.forEach(x=>x.mesh.visible=true);document.getElementById('score').textContent=0;document.getElementById('lives').textContent=3;msg.textContent='Ready — tap Start playing!';renderer.render(scene,camera)}document.getElementById('reset').onclick=reset;reset();
+-const modeSelect=document.getElementById('mode');const modeHelp=document.getElementById('modeHelp');let challengeMode=false;modeSelect.addEventListener('change',()=>{challengeMode=modeSelect.value==='challenge';reset();modeHelp.textContent=challengeMode?'Time Challenge: race for your best time.':'Practice: learn the route without a time target.'});let bestTime=null;try{const b=Number(localStorage.getItem('skyRushStormBestV29RC8Review'));if(b>0&&Number.isFinite(b))bestTime=b}catch(e){}document.getElementById('best').textContent=bestTime===null?'—':bestTime.toFixed(1)+'s';let lastGroundPlatform=platforms[0];function respawn(reason){
++const modeSelect=document.getElementById('mode');const modeHelp=document.getElementById('modeHelp');let challengeMode=false;modeSelect.addEventListener('change',()=>{challengeMode=modeSelect.value==='challenge';reset();modeHelp.textContent=challengeMode?'Time Challenge: race for your best time.':'Practice: learn the route without a time target.'});let bestTime=null;try{const b=Number(localStorage.getItem('skyRushStormBestV29RC9Review'));if(b>0&&Number.isFinite(b))bestTime=b}catch(e){}document.getElementById('best').textContent=bestTime===null?'—':bestTime.toFixed(1)+'s';let lastGroundPlatform=platforms[0];function respawn(reason){
+  if(won)return;
+  attemptSetbacks++;noteGuideSetback();
+  clearInput();cancelDash();
+@@ -291,6 +279,7 @@
+  while(accumulator+1e-9>=FIXED_DT&&steps<MAX_STEPS&&running){
+   simTime+=FIXED_DT;
+   updateSimulation(FIXED_DT,simTime);
++  touchStick.step();
+   accumulator=Math.max(0,accumulator-FIXED_DT);
+   steps++;
+  }
+@@ -319,7 +308,7 @@
+ fanDecor.forEach((f,i)=>f.rotation.z+=dt*(i%2?1.8:-2.1));boostRings.forEach(({ring,p},i)=>{ring.position.x=p.x;ring.scale.setScalar(1+.08*Math.sin(time*4+i))});lavaTexture.offset.y-=dt*.045;lavaTexture.offset.x+=dt*.018;finishHalo.rotation.z-=dt*.55;edgeLights.forEach(({light,p},i)=>{light.position.x=p.x;light.material.opacity=.35+.25*Math.sin(time*2+i)});particles.forEach(({m,speed,phase})=>{m.position.y+=dt*speed;if(m.position.y>2.2)m.position.y=-2.1;m.rotation.y+=dt*(1+phase*.1)});trophyParticles.forEach(({mesh,phase})=>{const age=time-celebrationAt;mesh.visible=won&&celebrationAt>0&&age<3;if(mesh.visible){mesh.position.set(finish.x+Math.sin(phase)*age*1.4,1.8+Math.cos(phase*2)*age*.6,finish.z+Math.cos(phase)*age*1.4);mesh.rotation.y+=dt*4}});portal.rotation.z+=dt*.25;arrows.forEach((a,i)=>a.position.y=2.8+Math.sin(time*2+i)*.2);
+ missingStars.hidden=!(score<5&&onGround&&Math.abs(player.position.z-finish.z)<1.1&&Math.abs(player.position.x-finish.x)<1.5&&!won);
+ if(!missingStars.hidden)missingStars.textContent='Find '+(5-score)+' more star'+(5-score===1?'':'s')+' — you can still move back!';
+-if(score<5&&onGround&&Math.abs(player.position.z-finish.z)<1.1&&Math.abs(player.position.x-finish.x)<1.5&&!won){msg.textContent='⭐ Find '+(5-score)+' missing star'+(5-score===1?'':'s')+' before finishing!'}if(score===5&&onGround&&Math.abs(player.position.z-finish.z)<1.1&&Math.abs(player.position.x-finish.x)<1.5&&!won){won=true;celebrationAt=time;const medal=attemptAssisted?'GUIDED':!challengeMode?'PRACTICE':!runEligible?'RETRY RUN':runTime<=45?'GOLD':runTime<=75?'SILVER':'BRONZE';document.getElementById('medal').textContent=medal;if(challengeMode&&runEligible&&(bestTime===null||runTime<bestTime)){bestTime=runTime;try{localStorage.setItem('skyRushStormBestV29RC8Review',String(runTime))}catch(e){}document.getElementById('best').textContent=runTime.toFixed(1)+'s';msg.textContent='🏆 '+medal+' · NEW BEST! '+runTime.toFixed(1)+'s'}else{msg.textContent=challengeMode&&!runEligible?'🎉 Retry run complete! Restart for a new best time.':challengeMode?'🏆 '+medal+' · '+runTime.toFixed(1)+'s — beat '+bestTime.toFixed(1)+'s!':'🎉 Practice complete! Try Time Challenge next.'}if(attemptAssisted)msg.textContent='Guided run complete! No best-time record is saved for this attempt.';showResult('complete');}
++if(score<5&&onGround&&Math.abs(player.position.z-finish.z)<1.1&&Math.abs(player.position.x-finish.x)<1.5&&!won){msg.textContent='⭐ Find '+(5-score)+' missing star'+(5-score===1?'':'s')+' before finishing!'}if(score===5&&onGround&&Math.abs(player.position.z-finish.z)<1.1&&Math.abs(player.position.x-finish.x)<1.5&&!won){won=true;celebrationAt=time;const medal=attemptAssisted?'GUIDED':!challengeMode?'PRACTICE':!runEligible?'RETRY RUN':runTime<=45?'GOLD':runTime<=75?'SILVER':'BRONZE';document.getElementById('medal').textContent=medal;if(challengeMode&&runEligible&&(bestTime===null||runTime<bestTime)){bestTime=runTime;try{localStorage.setItem('skyRushStormBestV29RC9Review',String(runTime))}catch(e){}document.getElementById('best').textContent=runTime.toFixed(1)+'s';msg.textContent='🏆 '+medal+' · NEW BEST! '+runTime.toFixed(1)+'s'}else{msg.textContent=challengeMode&&!runEligible?'🎉 Retry run complete! Restart for a new best time.':challengeMode?'🏆 '+medal+' · '+runTime.toFixed(1)+'s — beat '+bestTime.toFixed(1)+'s!':'🎉 Practice complete! Try Time Challenge next.'}if(attemptAssisted)msg.textContent='Guided run complete! No best-time record is saved for this attempt.';showResult('complete');}
+ updateGuide();
+ const follow=new THREE.Vector3(player.position.x,player.position.y+5.2,player.position.z+8.6);camera.position.lerp(follow,Math.min(1,dt*7));camera.lookAt(player.position.x,player.position.y+1.1,player.position.z-4)}
+ camera.position.set(0,5.3,12);camera.lookAt(0,1,-1);function resize(){const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<h?70:62;camera.updateProjectionMatrix();if(!contextLost)renderer.render(scene,camera)}if(typeof ResizeObserver!=='undefined')new ResizeObserver(resize).observe(host);window.addEventListener('resize',resize);window.addEventListener('orientationchange',()=>setTimeout(resize,200));window.addEventListener('orientationchange',()=>clearInput());
+@@ -332,7 +321,7 @@
+  sessionPending=true;startRun.disabled=true;
+  const handshakeTimeout=setTimeout(()=>{sessionPending=false;startRun.disabled=contextLost;status.textContent='Session unavailable. Select your local file on this page.'},3000);
+  window.addEventListener('message',event=>{
+-  if(event.origin!==location.origin||event.source!==window.parent||event.data?.channel!=='sky-rc8')return;
++  if(event.origin!==location.origin||event.source!==window.parent||event.data?.channel!=='sky-rc9')return;
+   if(event.data.type==='restore-model'){
+    clearTimeout(handshakeTimeout);
+    if(event.data.file instanceof Blob)loadApprovedFile(event.data.file,false);
+--- review/v29-rc8/storm-v29-candidate.html
++++ review/v29-rc9/storm-v29-candidate.html
+@@ -1,8 +1,8 @@
+-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' blob: data:; font-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; media-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Sky Rush · Storm Circuit · V29 RC8 Review</title><style>*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#121339,#243c7a);color:#fff;font-family:system-ui}header{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}a{color:#ffdf90}#game{height:65vh;height:65dvh;min-height:300px;position:relative;overflow:hidden;background:linear-gradient(#44c6ff,#b8e9ff)}#hud{position:absolute;top:12px;left:12px;z-index:3;max-width:42%;font-size:12px;line-height:1.5;background:#142d5cbb;padding:10px;border-radius:12px;font-weight:700}#message{position:absolute;top:12px;right:12px;background:#1b315cb8;padding:10px;border-radius:12px;z-index:3;max-width:55%}#controls{display:flex;gap:16px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;align-items:center;justify-content:space-between;padding:12px;touch-action:none}#pad{display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,52px);gap:5px}button{border:1px solid #8aa9e7;background:#334c8a;color:#fff;border-radius:12px;font-weight:800;font-size:19px;touch-action:none}#pad button:nth-child(1){grid-column:2}#pad button:nth-child(2){grid-column:1;grid-row:2}#pad button:nth-child(3){grid-column:2;grid-row:2}#pad button:nth-child(4){grid-column:3;grid-row:2}#jump{background:linear-gradient(140deg,#ff61c6,#8d4df4);padding:20px 30px;box-shadow:0 5px 0 #623ca8,0 0 20px #dd77fa66}#status{font-size:13px;padding:8px 16px;color:#d8e4ff}#file{max-width:210px}#top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 16px}#reset,#retryCheckpoint{font-size:14px;padding:10px}#retryCheckpoint{background:#287f7a}#progressRail{position:absolute;bottom:52px;left:12px;right:12px;height:10px;background:#172e60b8;border-radius:12px;overflow:hidden;z-index:3}#progressBar{height:100%;width:0;background:linear-gradient(90deg,#6cf9e8,#ffe777);transition:width .12s}#game canvas{display:block;width:100%;height:100%}#pad button,#jump{min-height:52px;min-width:52px;-webkit-tap-highlight-color:transparent}#status{white-space:normal}#levelTag{position:absolute;left:50%;transform:translateX(-50%);top:12px;z-index:3;background:#1b2869c9;border:1px solid #a6efff;border-radius:24px;padding:8px 16px;font-weight:900;letter-spacing:.06em}#message{box-shadow:0 5px 18px #17336b55}#hud{border:1px solid #b0eaff99}#checkpointLabel{position:absolute;bottom:12px;left:12px;z-index:3;background:#1e4068cc;padding:8px;border-radius:10px;font-size:13px}#game{touch-action:none}#pad button:active,#jump:active{filter:brightness(1.35)} @media(max-width:600px){header h2{font-size:18px}#game{height:63dvh;min-height:340px}#message{font-size:12px}#pad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px)}#jump{padding:16px}}@media (pointer:coarse){body{overscroll-behavior:none}header{padding:5px 10px}header h2{font-size:15px;margin:5px 0}#top{padding:5px 10px;gap:5px}#top>span{display:none}#top label{font-size:11px}#top input{max-width:130px;font-size:11px}#reset,#retryCheckpoint{padding:7px;font-size:12px}#game{height:calc(100dvh - 255px);min-height:230px}#controls{position:sticky;bottom:0;z-index:12;background:#111b41f5;padding:8px 12px 12px;gap:8px;justify-content:space-around}#pad{grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,54px);gap:6px}#pad button{font-size:24px}#jump{width:110px;min-height:104px;font-size:21px}#hud{top:4px;left:5px;max-width:70%;padding:5px;font-size:10px}#message{top:45px;right:5px;font-size:11px;max-width:65%;padding:5px}#levelTag{top:3px;right:5px;left:auto;transform:none;font-size:10px;padding:4px}#progressRail{bottom:38px}#checkpointLabel{bottom:8px;font-size:11px}#status{font-size:11px;padding:4px 8px}}@media(pointer:coarse) and (orientation:landscape){#game{height:calc(100dvh - 190px);min-height:170px}#controls{position:fixed;bottom:8px;left:0;right:0;background:transparent;pointer-events:none;justify-content:space-between}#controls button{pointer-events:auto;background-color:#233f80dd}#pad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,43px)}#jump{min-height:86px}#status{display:none}}@supports not (height:100dvh){@media(pointer:coarse){#game{height:55vh}}}#dashMeter{height:5px;background:#28366e;border-radius:5px;overflow:hidden;margin-top:5px}#dashFill{height:100%;background:#64fff1;width:100%;transition:width .08s}#actionButtons{display:flex;gap:9px;align-items:center}#dash{padding:18px 13px;background:linear-gradient(135deg,#1ba9e4,#6b6df7);box-shadow:0 4px 0 #255aa0}#dash:disabled{opacity:.55;filter:grayscale(.6)}@media(pointer:coarse){#actionButtons{flex-direction:column-reverse;gap:8px}#dash{min-width:105px;min-height:55px;font-size:15px}#jump{min-height:75px!important}}@media(pointer:coarse) and (orientation:landscape){#actionButtons{flex-direction:column-reverse}#dash{min-height:44px}#jump{min-height:65px!important}}#modeControl{font-size:13px;font-weight:800}#mode{background:#edf7ff;color:#1c2b55;padding:8px;border:0;border-radius:10px;font:inherit}#modeHelp{font-size:12px;color:#c6f5ff} @media(pointer:coarse){#modeControl{font-size:11px}#mode{padding:5px;max-width:125px}}</style><link rel="stylesheet" href="../../assets/sky-rush-v28.css"><link rel="stylesheet" href="./controls-ipad-rc3.css"><link rel="stylesheet" href="./result-flow-rc4.css"><link rel="stylesheet" href="./goals-rc8.css"><link rel="stylesheet" href="./guide-rc8.css"><link rel="stylesheet" href="./overlay-controls-rc8.css"></head><body><div id="game">
++<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' blob: data:; font-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; media-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Sky Rush · Storm Circuit · V29 RC9 Review</title><style>*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#121339,#243c7a);color:#fff;font-family:system-ui}header{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}a{color:#ffdf90}#game{height:65vh;height:65dvh;min-height:300px;position:relative;overflow:hidden;background:linear-gradient(#44c6ff,#b8e9ff)}#hud{position:absolute;top:12px;left:12px;z-index:3;max-width:42%;font-size:12px;line-height:1.5;background:#142d5cbb;padding:10px;border-radius:12px;font-weight:700}#message{position:absolute;top:12px;right:12px;background:#1b315cb8;padding:10px;border-radius:12px;z-index:3;max-width:55%}#controls{display:flex;gap:16px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;align-items:center;justify-content:space-between;padding:12px;touch-action:none}#pad{display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,52px);gap:5px}button{border:1px solid #8aa9e7;background:#334c8a;color:#fff;border-radius:12px;font-weight:800;font-size:19px;touch-action:none}#pad button:nth-child(1){grid-column:2}#pad button:nth-child(2){grid-column:1;grid-row:2}#pad button:nth-child(3){grid-column:2;grid-row:2}#pad button:nth-child(4){grid-column:3;grid-row:2}#jump{background:linear-gradient(140deg,#ff61c6,#8d4df4);padding:20px 30px;box-shadow:0 5px 0 #623ca8,0 0 20px #dd77fa66}#status{font-size:13px;padding:8px 16px;color:#d8e4ff}#file{max-width:210px}#top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 16px}#reset,#retryCheckpoint{font-size:14px;padding:10px}#retryCheckpoint{background:#287f7a}#progressRail{position:absolute;bottom:52px;left:12px;right:12px;height:10px;background:#172e60b8;border-radius:12px;overflow:hidden;z-index:3}#progressBar{height:100%;width:0;background:linear-gradient(90deg,#6cf9e8,#ffe777);transition:width .12s}#game canvas{display:block;width:100%;height:100%}#pad button,#jump{min-height:52px;min-width:52px;-webkit-tap-highlight-color:transparent}#status{white-space:normal}#levelTag{position:absolute;left:50%;transform:translateX(-50%);top:12px;z-index:3;background:#1b2869c9;border:1px solid #a6efff;border-radius:24px;padding:8px 16px;font-weight:900;letter-spacing:.06em}#message{box-shadow:0 5px 18px #17336b55}#hud{border:1px solid #b0eaff99}#checkpointLabel{position:absolute;bottom:12px;left:12px;z-index:3;background:#1e4068cc;padding:8px;border-radius:10px;font-size:13px}#game{touch-action:none}#pad button:active,#jump:active{filter:brightness(1.35)} @media(max-width:600px){header h2{font-size:18px}#game{height:63dvh;min-height:340px}#message{font-size:12px}#pad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px)}#jump{padding:16px}}@media (pointer:coarse){body{overscroll-behavior:none}header{padding:5px 10px}header h2{font-size:15px;margin:5px 0}#top{padding:5px 10px;gap:5px}#top>span{display:none}#top label{font-size:11px}#top input{max-width:130px;font-size:11px}#reset,#retryCheckpoint{padding:7px;font-size:12px}#game{height:calc(100dvh - 255px);min-height:230px}#controls{position:sticky;bottom:0;z-index:12;background:#111b41f5;padding:8px 12px 12px;gap:8px;justify-content:space-around}#pad{grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,54px);gap:6px}#pad button{font-size:24px}#jump{width:110px;min-height:104px;font-size:21px}#hud{top:4px;left:5px;max-width:70%;padding:5px;font-size:10px}#message{top:45px;right:5px;font-size:11px;max-width:65%;padding:5px}#levelTag{top:3px;right:5px;left:auto;transform:none;font-size:10px;padding:4px}#progressRail{bottom:38px}#checkpointLabel{bottom:8px;font-size:11px}#status{font-size:11px;padding:4px 8px}}@media(pointer:coarse) and (orientation:landscape){#game{height:calc(100dvh - 190px);min-height:170px}#controls{position:fixed;bottom:8px;left:0;right:0;background:transparent;pointer-events:none;justify-content:space-between}#controls button{pointer-events:auto;background-color:#233f80dd}#pad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,43px)}#jump{min-height:86px}#status{display:none}}@supports not (height:100dvh){@media(pointer:coarse){#game{height:55vh}}}#dashMeter{height:5px;background:#28366e;border-radius:5px;overflow:hidden;margin-top:5px}#dashFill{height:100%;background:#64fff1;width:100%;transition:width .08s}#actionButtons{display:flex;gap:9px;align-items:center}#dash{padding:18px 13px;background:linear-gradient(135deg,#1ba9e4,#6b6df7);box-shadow:0 4px 0 #255aa0}#dash:disabled{opacity:.55;filter:grayscale(.6)}@media(pointer:coarse){#actionButtons{flex-direction:column-reverse;gap:8px}#dash{min-width:105px;min-height:55px;font-size:15px}#jump{min-height:75px!important}}@media(pointer:coarse) and (orientation:landscape){#actionButtons{flex-direction:column-reverse}#dash{min-height:44px}#jump{min-height:65px!important}}#modeControl{font-size:13px;font-weight:800}#mode{background:#edf7ff;color:#1c2b55;padding:8px;border:0;border-radius:10px;font:inherit}#modeHelp{font-size:12px;color:#c6f5ff} @media(pointer:coarse){#modeControl{font-size:11px}#mode{padding:5px;max-width:125px}}</style><link rel="stylesheet" href="../../assets/sky-rush-v28.css"><link rel="stylesheet" href="./controls-ipad-rc3.css"><link rel="stylesheet" href="./result-flow-rc4.css"><link rel="stylesheet" href="./goals-rc9.css"><link rel="stylesheet" href="./guide-rc9.css"><link rel="stylesheet" href="./overlay-controls-rc9.css"></head><body><div id="game">
+ <div id="resultOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="resultTitle" aria-describedby="resultSummary">
+ <section class="resultCard"><div id="resultSymbol" aria-hidden="true">★</div><h2 id="resultTitle"></h2><p id="resultSummary"></p><p id="resultGoal"></p><p id="resultAchievements" class="resultAchievements" role="status"></p><p id="resultRecord"></p>
+ <div class="resultActions"><button id="resultNext" type="button">Next: Storm Circuit →</button><button id="resultReplay" type="button">Play again</button><button id="resultRetry" type="button">Retry checkpoint</button><button id="resultHub" type="button">Choose stage</button></div>
+ <p id="resultModelNote">Using the session hub keeps your character in this tab between stages. End session or reload the hub to clear it. Direct stage links do not retain it.</p></section></div>
+ <div id="missingStars" hidden role="status"></div>
+ <div id="bootError" hidden role="alert"><h3>Let's get the game running</h3><p id="bootErrorText"></p><button id="bootRetry" type="button">Reload game</button></div>
+-<div id="readyOverlay"><section><header><h2>Sky Rush · Storm Circuit V29 RC8</h2><a href="./index.html">← Review hub</a></header><h3>Storm Circuit · V29 RC8</h3><p>Collect 5 stars and reach the glowing finish.</p><p>Drag the movement circle toward an arrow. Release to stop. Tap JUMP over gaps; use DASH for a quick burst.</p><p class="keyboardHelp">Keyboard: arrows / WASD · Space to jump · Shift / E to dash.</p><p class="avatarNote">Choose your original V4.1 girl below, or try the course with the marker.</p><div id="top"><label style="font-weight:700">Approved girl V4.1 (private): <input id="approvedFile" type="file" accept=".glb,model/gltf-binary"></label><label id="modeControl">Mode <select id="mode"><option value="practice">Practice</option><option value="challenge">Time Challenge</option></select></label><button id="reset" type="button">↻ Restart</button><button id="retryCheckpoint" type="button">🏁 Retry checkpoint</button><span id="modeHelp">Practice: learn the route without a time target.</span></div><p id="goalReady" class="goalNote"></p><p id="guideSuggestion" hidden>Several setbacks? You can turn on the optional path guide below.</p><label class="guideChoice" for="guideToggle"><input id="guideToggle" type="checkbox">Show next platform</label><p id="guideStatus" role="status">Optional guide. You still jump and avoid hazards. Guided attempts earn Star explorer, not Clean run, Time finisher or best times.</p><div id="status" role="status">Loading the 3D engine… Your V4.1 file stays on your device.</div><button id="startRun" type="button" disabled>Loading game…</button></section></div><div id="levelTag">⚡ STORM CIRCUIT · STAGE 02</div><div id="hud">⭐ <span id="score">0</span>/5 · ❤️ <span id="lives">3</span> · ⏱ <span id="timer">0.0</span>s · 💎 <span id="secrets">0</span>/1 · 🛡️ <span id="shield">0</span> · ⚡ <span id="boost">—</span> · 🎖️ <span id="medal">—</span> · 🏆 <span id="best">—</span></div><div id="message">Cross storm platforms, avoid electric gates, collect stars!</div><div id="checkpointLabel">🏁 Checkpoint: Start</div><div id="progressRail"><div id="progressBar"></div></div><div id="controls" aria-label="Game controls"><div id="touchStick" aria-label="Movement circle. Drag toward an arrow to move; release to stop."><span class="stickArrow up" aria-hidden="true">▲</span><span class="stickArrow left" aria-hidden="true">◀</span><span class="stickArrow down" aria-hidden="true">▼</span><span class="stickArrow right" aria-hidden="true">▶</span><span data-stick-thumb aria-hidden="true"></span></div><div id="pad"><button type="button" aria-label="Move forward" data-dir="forward">▲</button><button type="button" aria-label="Move left" data-dir="left">◀</button><button type="button" aria-label="Move back" data-dir="back">▼</button><button type="button" aria-label="Move right" data-dir="right">▶</button></div><div id="actionButtons"><div class="dashControl"><button id="dash" type="button">⚡ DASH</button><div id="dashMeter"><div id="dashFill"></div></div></div><button id="jump" type="button" aria-label="Jump"><span class="jumpArrow" aria-hidden="true">↑</span><span class="jumpLabel">JUMP</span></button></div></div><button id="pause" type="button" disabled aria-label="Pause game">Ⅱ Pause</button></div><script src="../../assets/sky-rush-boot-v28.js"></script><script type="module" src="./storm-rc8.js"></script></body></html>+<div id="readyOverlay"><section><header><h2>Sky Rush · Storm Circuit V29 RC9</h2><a href="./index.html">← Review hub</a></header><h3>Storm Circuit · V29 RC9</h3><p>Collect 5 stars and reach the glowing finish.</p><p>Hold an arrow to move, or drag the centre. Release to stop. Tap JUMP over gaps; use DASH for a quick burst.</p><p class="keyboardHelp">Keyboard: arrows / WASD · Space to jump · Shift / E to dash.</p><p class="avatarNote">Choose your original V4.1 girl below, or try the course with the marker.</p><div id="top"><label style="font-weight:700">Approved girl V4.1 (private): <input id="approvedFile" type="file" accept=".glb,model/gltf-binary"></label><label id="modeControl">Mode <select id="mode"><option value="practice">Practice</option><option value="challenge">Time Challenge</option></select></label><button id="reset" type="button">↻ Restart</button><button id="retryCheckpoint" type="button">🏁 Retry checkpoint</button><span id="modeHelp">Practice: learn the route without a time target.</span></div><p id="goalReady" class="goalNote"></p><p id="guideSuggestion" hidden>Several setbacks? You can turn on the optional path guide below.</p><label class="guideChoice" for="guideToggle"><input id="guideToggle" type="checkbox">Show next platform</label><p id="guideStatus" role="status">Optional guide. You still jump and avoid hazards. Guided attempts earn Star explorer, not Clean run, Time finisher or best times.</p><div id="status" role="status">Loading the 3D engine… Your V4.1 file stays on your device.</div><button id="startRun" type="button" disabled>Loading game…</button></section></div><div id="levelTag">⚡ STORM CIRCUIT · STAGE 02</div><div id="hud">⭐ <span id="score">0</span>/5 · ❤️ <span id="lives">3</span> · ⏱ <span id="timer">0.0</span>s · 💎 <span id="secrets">0</span>/1 · 🛡️ <span id="shield">0</span> · ⚡ <span id="boost">—</span> · 🎖️ <span id="medal">—</span> · 🏆 <span id="best">—</span></div><div id="message">Cross storm platforms, avoid electric gates, collect stars!</div><div id="checkpointLabel">🏁 Checkpoint: Start</div><div id="progressRail"><div id="progressBar"></div></div><div id="controls" aria-label="Game controls"><div id="touchStick" aria-label="Movement controls. Hold an arrow to move, or drag the centre. Release to stop."><button class="stickArrow up" type="button" data-dir="forward" aria-label="Move forward">▲</button><button class="stickArrow left" type="button" data-dir="left" aria-label="Move left">◀</button><button class="stickArrow down" type="button" data-dir="back" aria-label="Move back">▼</button><button class="stickArrow right" type="button" data-dir="right" aria-label="Move right">▶</button><span data-stick-thumb aria-hidden="true"></span></div><div id="actionButtons"><div class="dashControl"><button id="dash" type="button">⚡ DASH</button><div id="dashMeter"><div id="dashFill"></div></div></div><button id="jump" type="button" aria-label="Jump"><span class="jumpArrow" aria-hidden="true">↑</span><span class="jumpLabel">JUMP</span></button></div></div><button id="pause" type="button" disabled aria-label="Pause game">Ⅱ Pause</button></div><script src="../../assets/sky-rush-boot-v28.js"></script><script type="module" src="./storm-rc9.js"></script></body></html>--- review/v29-rc8/touch-stick.js
++++ review/v29-rc9/touch-stick.js
+@@ -1,127 +1,194 @@
+-// RC8 fixed on-screen movement control. This maps touch position to the
+-// existing digital directions; movement speed and game physics stay upstream.
++// RC9: real direction buttons plus the existing drag area.
++// step() must run AFTER each fixed simulation update. A released press that
++// has not reached an update is consumed once; held contacts remain active.
+ export function bindTouchStick(element, { onChange, canMove }) {
+-  const directions = new Set();
++  const allowed = new Set(['forward', 'back', 'left', 'right']);
++  const contacts = new Map();
++  const released = new Set(); // At most four pending directions, never a timer.
+   const listeners = [];
+-  let owner = null;
++  const buttons = [...element.querySelectorAll('button[data-dir]')]
++    .filter(button => allowed.has(button.dataset.dir));
++  let dragOwner = null;
++  let emitted = new Set();
+ 
+   const listen = (target, name, handler, options) => {
+     target.addEventListener(name, handler, options);
+     listeners.push(() => target.removeEventListener(name, handler, options));
+   };
+   const prevent = event => { if (event.cancelable) event.preventDefault(); };
+-  const paint = (x = 0, y = 0, active = false) => {
+-    element.style.setProperty('--stick-x', `${x}px`);
+-    element.style.setProperty('--stick-y', `${y}px`);
+-    element.classList.toggle('is-active', active);
++  const buttonAt = target => {
++    const button = target?.closest?.('button[data-dir]');
++    return button && element.contains(button) && allowed.has(button.dataset.dir) ? button : null;
++  };
++  const publish = () => {
++    const next = new Set(released);
++    for (const contact of contacts.values()) {
++      for (const direction of contact.held) next.add(direction);
++      for (const direction of contact.pending) next.add(direction);
++    }
++    if (next.size === emitted.size && [...next].every(direction => emitted.has(direction))) return;
++    emitted = next;
++    onChange([...next]);
++  };
++  const paint = () => {
++    const drag = dragOwner === null ? null : contacts.get(dragOwner);
++    element.style.setProperty('--stick-x', `${drag?.thumbX || 0}px`);
++    element.style.setProperty('--stick-y', `${drag?.thumbY || 0}px`);
++    element.classList.toggle('is-active', contacts.size > 0);
++    for (const button of buttons) {
++      button.classList.toggle('is-held', [...contacts.values()].some(contact => contact.button === button));
++    }
++  };
++  const releaseCapture = contact => {
++    if (contact.kind !== 'pointer') return;
++    try {
++      if (contact.target.hasPointerCapture(contact.id)) contact.target.releasePointerCapture(contact.id);
++    } catch (_) { /* Capture may already have ended or may be unavailable. */ }
+   };
+   const reset = () => {
+-    const previous = owner;
+-    owner = null;
+-    const wasMoving = directions.size > 0;
+-    directions.clear();
++    const previous = [...contacts.values()];
++    contacts.clear();
++    released.clear();
++    dragOwner = null;
+     paint();
+-    if (previous || wasMoving) onChange([]);
+-    if (!previous) return;
+-    if (previous.kind === 'pointer') {
+-      try {
+-        if (element.hasPointerCapture(previous.id)) element.releasePointerCapture(previous.id);
+-      } catch (_) { /* The browser may already have cancelled this pointer. */ }
+-    }
++    publish();
++    for (const contact of previous) releaseCapture(contact);
+   };
+-  const update = (x, y) => {
+-    if (!owner) return;
++  const finish = (key, cancelled = false) => {
++    const contact = contacts.get(key);
++    if (!contact) return;
++    contacts.delete(key);
++    if (dragOwner === key) dragOwner = null;
++    // Normal release keeps only input that no simulation update has consumed.
++    // Cancellation and unexpected capture loss never leave a pending action.
++    if (!cancelled && canMove()) for (const direction of contact.pending) released.add(direction);
++    paint();
++    publish();
++    releaseCapture(contact);
++  };
++  const updateDrag = (contact, x, y) => {
+     if (!canMove()) { reset(); return; }
+     const rect = element.getBoundingClientRect();
+-    if (rect.width <= 0 || rect.height <= 0) { reset(); return; }
+-    const thumb = element.querySelector('[data-stick-thumb]');
+-    const thumbRect = thumb?.getBoundingClientRect();
++    if (rect.width <= 0 || rect.height <= 0) { finish(contact.key, true); return; }
++    const thumbRect = element.querySelector('[data-stick-thumb]')?.getBoundingClientRect();
+     const radius = thumbRect
+       ? Math.max(12, (Math.min(rect.width, rect.height) - Math.max(thumbRect.width, thumbRect.height)) / 2 - 6)
+-      : Math.min(rect.width, rect.height) * 0.32;
++      : Math.min(rect.width, rect.height) * .32;
+     const dx = x - rect.left - rect.width / 2;
+     const dy = y - rect.top - rect.height / 2;
+     const distance = Math.hypot(dx, dy);
+     const scale = distance > radius ? radius / distance : 1;
+-    paint(dx * scale, dy * scale, true);
+-
++    contact.thumbX = dx * scale;
++    contact.thumbY = dy * scale;
+     const next = new Set();
+-    if (distance >= radius * 0.22) {
+-      // The angular threshold avoids accidental sideways movement near an axis.
+-      // The existing game loop continues to normalize diagonal movement.
+-      if (Math.abs(dx / distance) >= 0.38) next.add(dx < 0 ? 'left' : 'right');
+-      if (Math.abs(dy / distance) >= 0.38) next.add(dy < 0 ? 'forward' : 'back');
++    if (distance >= radius * .22) {
++      if (Math.abs(dx / distance) >= .38) next.add(dx < 0 ? 'left' : 'right');
++      if (Math.abs(dy / distance) >= .38) next.add(dy < 0 ? 'forward' : 'back');
+     }
+-    const changed = next.size !== directions.size || [...next].some(direction => !directions.has(direction));
+-    directions.clear();
+-    for (const direction of next) directions.add(direction);
+-    if (changed) onChange([...directions]);
++    const changed = next.size !== contact.held.size || [...next].some(direction => !contact.held.has(direction));
++    contact.held = next;
++    // Keep only the latest unconsumed direction of this gesture, not a path queue.
++    if (changed) contact.pending = new Set(next);
++    paint();
++    publish();
++  };
++  const begin = (kind, id, target, x, y) => {
++    const key = `${kind}:${id}`;
++    if (!canMove() || contacts.has(key) || contacts.size >= 16) return false;
++    const button = buttonAt(target);
++    if (!button && dragOwner !== null) return false;
++    const held = new Set(button ? [button.dataset.dir] : []);
++    const contact = { key, kind, id, button, target: button || element, held, pending: new Set(held), thumbX: 0, thumbY: 0 };
++    contacts.set(key, contact);
++    if (!button) dragOwner = key;
++    if (kind === 'pointer') {
++      try { contact.target.setPointerCapture(id); } catch (_) { /* Window listeners still cover release. */ }
++    }
++    if (button) { paint(); publish(); }
++    else updateDrag(contact, x, y);
++    return true;
+   };
+ 
+   element.setAttribute('role', 'group');
+-  if (!element.hasAttribute('aria-label')) {
+-    element.setAttribute('aria-label', 'Movement control. Drag to move; release to stop. Arrow keys or W A S D also work.');
+-  }
++  if (!element.hasAttribute('aria-label')) element.setAttribute('aria-label', 'Movement controls. Hold an arrow or drag the center to move; release to stop.');
+   paint();
+ 
+   if (window.PointerEvent) {
+     listen(element, 'pointerdown', event => {
+       if (event.pointerType === 'mouse' && event.button !== 0) return;
+-      if (owner) { prevent(event); return; }
+       if (!canMove()) return;
+       prevent(event);
+-      owner = { kind: 'pointer', id: event.pointerId };
+-      try { element.setPointerCapture(event.pointerId); } catch (_) { /* Window listeners still cover release. */ }
+-      update(event.clientX, event.clientY);
++      begin('pointer', event.pointerId, event.target, event.clientX, event.clientY);
+     }, { passive: false });
+     listen(window, 'pointermove', event => {
+-      if (!owner || owner.kind !== 'pointer' || event.pointerId !== owner.id) return;
++      const contact = contacts.get(`pointer:${event.pointerId}`);
++      if (!contact) return;
+       prevent(event);
+-      update(event.clientX, event.clientY);
++      if (!canMove()) { reset(); return; }
++      if (!contact.button) updateDrag(contact, event.clientX, event.clientY);
+     }, { capture: true, passive: false });
+-    const finish = event => {
+-      if (!owner || owner.kind !== 'pointer' || event.pointerId !== owner.id) return;
+-      prevent(event);
+-      reset();
+-    };
+-    listen(window, 'pointerup', finish, { capture: true, passive: false });
+-    listen(window, 'pointercancel', finish, { capture: true, passive: false });
+-    listen(element, 'lostpointercapture', event => {
+-      if (owner?.kind === 'pointer' && event.pointerId === owner.id) reset();
+-    });
++    for (const name of ['pointerup', 'pointercancel']) {
++      listen(window, name, event => {
++        const key = `pointer:${event.pointerId}`;
++        if (!contacts.has(key)) return;
++        prevent(event);
++        if (!canMove()) { reset(); return; }
++        finish(key, name === 'pointercancel');
++      }, { capture: true, passive: false });
++    }
++    listen(window, 'lostpointercapture', event => {
++      // The normal pointerup removed its owner before automatic capture loss.
++      // A loss while still held is a cancellation and clears that contact.
++      finish(`pointer:${event.pointerId}`, true);
++    }, { capture: true });
+   } else {
+     listen(element, 'touchstart', event => {
+-      if (owner) { prevent(event); return; }
+-      if (!canMove() || !event.changedTouches.length) return;
++      if (!canMove()) return;
+       prevent(event);
+-      const touch = event.changedTouches[0];
+-      owner = { kind: 'touch', id: touch.identifier };
+-      update(touch.clientX, touch.clientY);
++      for (const touch of event.changedTouches) {
++        begin('touch', touch.identifier, touch.target || event.target, touch.clientX, touch.clientY);
++      }
+     }, { passive: false });
+     listen(window, 'touchmove', event => {
+-      if (!owner || owner.kind !== 'touch') return;
+-      const touch = Array.from(event.changedTouches).find(item => item.identifier === owner.id);
+-      if (!touch) return;
+-      prevent(event);
+-      update(touch.clientX, touch.clientY);
++      for (const touch of event.changedTouches) {
++        const contact = contacts.get(`touch:${touch.identifier}`);
++        if (!contact) continue;
++        prevent(event);
++        if (!canMove()) { reset(); return; }
++        if (!contact.button) updateDrag(contact, touch.clientX, touch.clientY);
++      }
+     }, { capture: true, passive: false });
+-    const finish = event => {
+-      if (!owner || owner.kind !== 'touch') return;
+-      if (!Array.from(event.changedTouches).some(item => item.identifier === owner.id)) return;
+-      prevent(event);
+-      reset();
+-    };
+-    listen(window, 'touchend', finish, { capture: true, passive: false });
+-    listen(window, 'touchcancel', finish, { capture: true, passive: false });
++    for (const name of ['touchend', 'touchcancel']) {
++      listen(window, name, event => {
++        for (const touch of event.changedTouches) {
++          const key = `touch:${touch.identifier}`;
++          if (!contacts.has(key)) continue;
++          prevent(event);
++          if (!canMove()) { reset(); return; }
++          finish(key, name === 'touchcancel');
++        }
++      }, { capture: true, passive: false });
++    }
+   }
+ 
+-  listen(window, 'blur', reset);
+-  listen(window, 'pagehide', reset);
+-  listen(window, 'resize', reset);
+-  listen(window, 'orientationchange', reset);
++  listen(element, 'click', event => {
++    const button = buttonAt(event.target);
++    if (!button || event.detail !== 0 || event.pointerType || !canMove()) return;
++    prevent(event);
++    released.add(button.dataset.dir);
++    publish();
++  });
++  for (const name of ['blur', 'pagehide', 'resize', 'orientationchange']) listen(window, name, reset);
+   listen(document, 'visibilitychange', () => { if (document.hidden) reset(); });
++
+   return {
+     reset,
++    step() {
++      if (!canMove()) { reset(); return; }
++      released.clear();
++      for (const contact of contacts.values()) contact.pending.clear();
++      publish();
++    },
+     destroy() { reset(); for (const remove of listeners) remove(); }
+   };
+ }
